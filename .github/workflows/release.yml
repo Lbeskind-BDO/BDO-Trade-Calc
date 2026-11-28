@@ -1,0 +1,47 @@
+# 태그(v1.2.0 등)를 푸시하면 Windows 설치 파일을 빌드해서 GitHub Release 로 올립니다.
+# 앱의 "자동 업데이트"는 이 릴리스의 BDOTradeCalcSetup.exe 와 SHA-256 값을 확인합니다.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: 프론트 빌드
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: 테스트
+        run: |
+          python -m pip install -q pytest httpx -r backend/requirements.txt
+          python -m pytest -q
+      - name: PyInstaller
+        run: |
+          python -m pip install -q -r requirements-desktop.txt
+          python -m PyInstaller --noconfirm --clean --onedir --noconsole --name BDOTradeCalc --icon app.ico --add-data "frontend\dist;frontend\dist" --add-data "data\bdo_trade_db.seed.json;data" --collect-all cloudscraper --collect-submodules uvicorn --collect-submodules webview --exclude-module tkinter --exclude-module pytest desktop_app.py
+      - name: Inno Setup 설치 파일
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVer=$v" installer.iss
+      - name: 체크섬
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist_installer\BDOTradeCalcSetup.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  BDOTradeCalcSetup.exe" | Out-File -Encoding ascii dist_installer\BDOTradeCalcSetup.exe.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist_installer/BDOTradeCalcSetup.exe
+            dist_installer/BDOTradeCalcSetup.exe.sha256
+          generate_release_notes: true

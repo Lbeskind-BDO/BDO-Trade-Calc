@@ -1,0 +1,1161 @@
+[1/3] install packages
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+[2/3] PyInstaller build (onedir)
+317 INFO: PyInstaller: 6.19.0, contrib hooks: 2026.1
+317 INFO: Python: 3.14.3
+354 INFO: Platform: Windows-11-10.0.26200-SP0
+355 INFO: Python environment: C:\Users\cwt28\AppData\Local\Programs\Python\Python314
+355 INFO: wrote C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\BDOTradeCalc.spec
+361 INFO: Removing temporary files and cleaning cache in C:\Users\cwt28\AppData\Local\pyinstaller
+7062 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\cwt28\\Documents\\BDO ��������\\bdo-trade-web',
+ 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip',
+ 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\DLLs',
+ 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib',
+ 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314',
+ 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages',
+ 'C:\\Users\\cwt28\\Documents\\BDO ��������\\bdo-trade-web']
+7830 INFO: Appending 'datas' from .spec
+7838 INFO: checking Analysis
+7838 INFO: Building Analysis because Analysis-00.toc is non existent
+7838 INFO: Looking for Python shared library...
+7838 INFO: Using Python shared library: C:\Users\cwt28\AppData\Local\Programs\Python\Python314\python314.dll
+7838 INFO: Running Analysis Analysis-00.toc
+7839 INFO: Target bytecode optimization level: 0
+7839 INFO: Initializing module dependency graph...
+7842 INFO: Initializing module graph hook caches...
+7964 INFO: Analyzing modules for base_library.zip ...
+10329 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+11062 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+11409 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+11428 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+15498 INFO: Caching module dependency graph...
+15529 INFO: Analyzing C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\desktop_app.py
+15543 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16431 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+16567 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+17018 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+17035 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+17957 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17960 INFO: SetuptoolsInfo: initializing cached setuptools info...
+19557 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+20719 INFO: Processing standard module hook 'hook-webview.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\webview\\__pyinstaller'
+21268 INFO: Processing standard module hook 'hook-jinja2.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22461 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+22521 INFO: Processing standard module hook 'hook-PyQt5.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+22973 INFO: Processing standard module hook 'hook-PyQt5.QtNetwork.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+24672 INFO: Processing standard module hook 'hook-PyQt5.QtCore.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+27473 INFO: Processing standard module hook 'hook-PyQt5.QtWidgets.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+34131 INFO: Processing standard module hook 'hook-PyQt5.QtGui.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+54728 INFO: Processing standard module hook 'hook-clr.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pythonnet\\_pyinstaller'
+54763 INFO: Processing standard module hook 'hook-clr_loader.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+54898 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+55057 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+55093 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55154 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55155 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+55171 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55172 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+55432 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55656 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+55658 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55670 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55671 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+55877 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55878 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+55902 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+55965 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+55966 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+56312 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+56313 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+56866 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+56867 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+58142 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+58256 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+59505 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+60152 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+61191 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+C:\Users\cwt28\AppData\Local\Programs\Python\Python314\Lib\site-packages\PyInstaller\utils\hooks\__init__.py:665: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  __import__(name)
+62109 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+63464 INFO: Processing standard module hook 'hook-opentelemetry.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+63829 INFO: Processing standard module hook 'hook-cloudscraper.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+63876 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+64291 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+64469 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+64842 INFO: Analyzing hidden import 'uvicorn.__main__'
+64842 INFO: Analyzing hidden import 'uvicorn.lifespan'
+64843 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+64845 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+64849 INFO: Analyzing hidden import 'uvicorn.loops'
+64850 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+64851 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+64853 INFO: Analyzing hidden import 'uvicorn.loops.zuvloop'
+64854 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+64855 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+64856 INFO: Analyzing hidden import 'uvicorn.workers'
+64859 INFO: Analyzing hidden import 'webview.__pyinstaller'
+64864 INFO: Analyzing hidden import 'webview.__pyinstaller.hook-webview'
+64934 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+66329 INFO: Analyzing hidden import 'webview._version'
+66333 INFO: Analyzing hidden import 'cloudscraper.captcha.2captcha'
+66343 INFO: Analyzing hidden import 'cloudscraper.captcha.9kw'
+66351 INFO: Analyzing hidden import 'cloudscraper.captcha.anticaptcha'
+66360 INFO: Analyzing hidden import 'cloudscraper.captcha.capmonster'
+66370 INFO: Analyzing hidden import 'cloudscraper.captcha.capsolver'
+66379 INFO: Analyzing hidden import 'cloudscraper.captcha.deathbycaptcha'
+66389 INFO: Analyzing hidden import 'cloudscraper.help'
+66395 INFO: Analyzing hidden import 'cloudscraper.interpreters.chakracore'
+66410 INFO: Analyzing hidden import 'cloudscraper.interpreters.js2py'
+66425 INFO: Analyzing hidden import 'cloudscraper.interpreters.native'
+66745 INFO: Analyzing hidden import 'cloudscraper.interpreters.nodejs'
+66752 INFO: Analyzing hidden import 'cloudscraper.interpreters.v8'
+66758 INFO: Processing module hooks (post-graph stage)...
+67807 INFO: Processing standard module hook 'hook-pygments.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+69258 INFO: Processing standard module hook 'hook-py.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+70147 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+71201 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+73484 WARNING: Hidden import "pycparser.lextab" not found!
+73484 WARNING: Hidden import "pycparser.yacctab" not found!
+73757 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+73850 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+74315 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+74753 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+76606 WARNING: Hidden import "sip" not found!
+76768 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+77992 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+78078 INFO: Performing binary vs. data reclassification (799 entries)
+80197 INFO: Looking for ctypes DLLs
+80285 INFO: Analyzing run-time hooks ...
+80291 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+80300 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+80306 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+80312 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+80317 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+80322 INFO: Including run-time hook 'pyi_rth_pyqt5.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+80327 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+80333 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\hooks'
+80365 INFO: Creating base_library.zip...
+80376 INFO: Looking for dynamic libraries
+C:\Users\cwt28\AppData\Local\Programs\Python\Python314\Lib\site-packages\PyInstaller\building\build_main.py:227: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  __import__(package)
+82495 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyQt5\\Qt5\\bin', 'C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\numpy.libs']
+82496 INFO: Extra DLL search directories (PATH): ['C:\\Users\\cwt28\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyQt5\\Qt5\\bin']
+83649 INFO: Warnings written to C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\build\BDOTradeCalc\warn-BDOTradeCalc.txt
+83720 INFO: Graph cross-reference written to C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\build\BDOTradeCalc\xref-BDOTradeCalc.html
+83782 INFO: checking PYZ
+83782 INFO: Building PYZ because PYZ-00.toc is non existent
+83782 INFO: Building PYZ (ZlibArchive) C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\build\BDOTradeCalc\PYZ-00.pyz
+84431 INFO: Building PYZ (ZlibArchive) C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\build\BDOTradeCalc\PYZ-00.pyz completed successfully.
+84453 INFO: checking PKG
+84454 INFO: Building PKG because PKG-00.toc is non existent
+84454 INFO: Building PKG (CArchive) BDOTradeCalc.pkg
+84483 INFO: Building PKG (CArchive) BDOTradeCalc.pkg completed successfully.
+84484 INFO: Bootloader C:\Users\cwt28\AppData\Local\Programs\Python\Python314\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+84484 INFO: checking EXE
+84484 INFO: Building EXE because EXE-00.toc is non existent
+84484 INFO: Building EXE from EXE-00.toc
+84484 INFO: Copying bootloader EXE to C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\build\BDOTradeCalc\BDOTradeCalc.exe
+84523 INFO: Copying icon to EXE
+84557 INFO: Copying 0 resources to EXE
+84557 INFO: Embedding manifest in EXE
+84590 INFO: Appending PKG archive to EXE
+84630 INFO: Fixing EXE headers
+85209 INFO: Building EXE from EXE-00.toc completed successfully.
+85214 INFO: checking COLLECT
+85214 INFO: Building COLLECT because COLLECT-00.toc is non existent
+85214 INFO: Building COLLECT COLLECT-00.toc
+86996 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+87006 INFO: Build complete! The results are available in: C:\Users\cwt28\Documents\BDO ��������\bdo-trade-web\dist
+[3/3] Inno Setup installer
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.3
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Users\cwt28\AppData\Local\Programs\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 5
+Parsing [Setup] section, line 6
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Creating output directory: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist_installer
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 24
+   Reading file: C:\Users\cwt28\AppData\Local\Programs\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 25
+   Reading file: C:\Users\cwt28\AppData\Local\Programs\Inno Setup 6\Languages\Korean.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 24
+   Reading file: C:\Users\cwt28\AppData\Local\Programs\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 25
+   Reading file: C:\Users\cwt28\AppData\Local\Programs\Inno Setup 6\Languages\Korean.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 28
+Parsing [Icons] section, line 34
+Parsing [Icons] section, line 35
+Parsing [Run] section, line 38
+Parsing [Files] section, line 31
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\BDOTradeCalc.exe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\base_library.zip
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\libcrypto-3.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\libffi-8.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\libssl-3.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pyexpat.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\python3.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\python314.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\select.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\unicodedata.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\VCRUNTIME140.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\VCRUNTIME140_1.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_asyncio.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_bz2.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_cffi_backend.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_ctypes.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_decimal.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_elementtree.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_hashlib.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_lzma.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_multiprocessing.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_overlapped.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_queue.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_socket.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_ssl.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_uuid.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_wmi.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_zoneinfo.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\_zstd.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\attrs-25.4.0.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\attrs-25.4.0.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\attrs-25.4.0.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\attrs-25.4.0.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\attrs-25.4.0.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\certifi\cacert.pem
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\certifi\py.typed
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\charset_normalizer\md.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\charset_normalizer\md__mypyc.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\click-8.5.1.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\click-8.5.1.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\click-8.5.1.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\click-8.5.1.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\click-8.5.1.dist-info\licenses\LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\cloudflare.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\exceptions.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\help.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\__init__.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\2captcha.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\9kw.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\anticaptcha.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\capmonster.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\capsolver.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\deathbycaptcha.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\captcha\__init__.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\chakracore.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\encapsulated.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\js2py.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\jsunfuck.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\native.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\nodejs.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\v8.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\interpreters\__init__.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\user_agent\browsers.json
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper\user_agent\__init__.py
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\REQUESTED
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\top_level.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cloudscraper-1.2.71.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\clr_loader\ffi\dlls\amd64\ClrLoader.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\clr_loader\ffi\dlls\x86\ClrLoader.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography\hazmat\bindings\_rust.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\licenses\LICENSE.APACHE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\cryptography-46.0.5.dist-info\licenses\LICENSE.BSD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\data\bdo_trade_db.seed.json
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\index.html
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\assets\app.css
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\assets\app.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\assets\index-B5Gw63Wj.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\assets\index-T4BRscjm.css
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\image_10.png
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\광석류.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\그라나.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\남포 무들 마을.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\모래알 바자르.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\목재류.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\발렌시아.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\버섯류.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\벨리아.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\북포.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\알티노바.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\에일마을.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\오드락시아.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\작물류.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\칼페온.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\타리프 마을.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\frontend\dist\icons\하이델.webp
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe\_speedups.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\top_level.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\markupsafe-3.0.3.dist-info\licenses\LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\fft\_pocketfft_umath.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\linalg\_umath_linalg.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\bit_generator.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\mtrand.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_bounded_integers.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_common.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_generator.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_mt19937.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_pcg64.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_philox.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\random\_sfc64.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\_core\_multiarray_tests.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy\_core\_multiarray_umath.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\DELVEWHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\entry_points.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\fft\pocketfft\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\linalg\lapack_lite\LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\ma\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\distributions\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\mt19937\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\pcg64\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\philox\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\sfc64\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\random\src\splitmix64\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\include\numpy\libdivide\LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\src\common\pythoncapi-compat\COPYING
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\src\highway\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\src\multiarray\dragon4_LICENSE.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\src\npysort\x86-simd-sort\LICENSE.md
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy-2.4.2.dist-info\licenses\numpy\_core\src\umath\svml\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy.libs\libscipy_openblas64_-74a408729250596b0973e69fdd954eea.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\numpy.libs\msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\entry_points.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\opentelemetry_api-1.45.2.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_avif.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_imaging.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_imagingcms.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_imagingft.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_imagingmath.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_imagingtk.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PIL\_webp.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\top_level.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pluggy-1.7.0.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\psutil\_psutil_windows.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic-2.12.5.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic-2.12.5.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic-2.12.5.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic-2.12.5.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic-2.12.5.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pydantic_core\_pydantic_core.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\QtCore.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\QtGui.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\QtNetwork.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\QtWidgets.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\sip.cp314-win_amd64.pyd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\d3dcompiler_47.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\libcrypto-1_1-x64.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\libEGL.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\libGLESv2.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\libssl-1_1-x64.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\MSVCP140.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\MSVCP140_1.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\opengl32sw.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Core.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5DBus.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Gui.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Network.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Qml.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5QmlModels.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Quick.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Svg.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5WebSockets.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\Qt5Widgets.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\VCRUNTIME140.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\bin\VCRUNTIME140_1.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\bearer\qgenericbearer.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\generic\qtuiotouchplugin.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\iconengines\qsvgicon.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qgif.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qicns.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qico.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qjpeg.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qsvg.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qtga.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qtiff.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qwbmp.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\imageformats\qwebp.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\platforms\qminimal.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\platforms\qoffscreen.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\platforms\qwebgl.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\platforms\qwindows.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\platformthemes\qxdgdesktopportal.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\plugins\styles\qwindowsvistastyle.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_ar.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_bg.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_ca.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_cs.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_da.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_de.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_en.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_es.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_fi.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_fr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_gd.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_he.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_hu.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_it.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_ja.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_ko.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_lv.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_pl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_ru.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_sk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_tr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_uk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qtbase_zh_TW.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_ar.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_bg.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_ca.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_cs.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_da.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_de.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_en.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_es.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_fa.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_fi.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_fr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_gd.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_gl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_he.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_ar.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_bg.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_ca.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_cs.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_da.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_de.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_en.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_es.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_fr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_gl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_hu.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_it.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_ja.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_ko.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_pl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_ru.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_sk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_sl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_tr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_uk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_zh_CN.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_help_zh_TW.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_hu.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_it.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_ja.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_ko.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_lt.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_lv.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_pl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_pt.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_ru.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_sk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_sl.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_sv.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_tr.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_uk.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_zh_CN.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\PyQt5\Qt5\translations\qt_zh_TW.qm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pythonnet\runtime\Python.Runtime.deps.json
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pythonnet\runtime\Python.Runtime.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\pythonnet\runtime\Python.Runtime.xml
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\INSTALLER
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\METADATA
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\RECORD
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\REQUESTED
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\top_level.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\WHEEL
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\importlib_metadata-8.7.1.dist-info\licenses\LICENSE
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\setuptools\_vendor\jaraco\text\Lorem ipsum.txt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zones
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\CET
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\CST6CDT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Cuba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\EET
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Egypt
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Eire
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\EST
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\EST5EDT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Factory
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GB
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GB-Eire
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GMT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GMT+0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GMT-0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\GMT0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Greenwich
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Hongkong
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\HST
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Iceland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Iran
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\iso3166.tab
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Israel
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Jamaica
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Japan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Kwajalein
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\leapseconds
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Libya
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\MET
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\MST
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\MST7MDT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Navajo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\NZ
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\NZ-CHAT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Poland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Portugal
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\PRC
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\PST8PDT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\ROC
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\ROK
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Singapore
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Turkey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\tzdata.zi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\UCT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Universal
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\UTC
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\W-SU
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\WET
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\zone.tab
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\zone1970.tab
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\zonenow.tab
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Zulu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Abidjan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Accra
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Addis_Ababa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Algiers
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Asmara
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Asmera
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Bamako
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Bangui
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Banjul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Bissau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Blantyre
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Brazzaville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Bujumbura
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Cairo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Casablanca
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Ceuta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Conakry
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Dakar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Dar_es_Salaam
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Djibouti
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Douala
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\El_Aaiun
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Freetown
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Gaborone
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Harare
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Johannesburg
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Juba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Kampala
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Khartoum
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Kigali
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Kinshasa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Lagos
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Libreville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Lome
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Luanda
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Lubumbashi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Lusaka
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Malabo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Maputo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Maseru
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Mbabane
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Mogadishu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Monrovia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Nairobi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Ndjamena
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Niamey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Nouakchott
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Ouagadougou
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Porto-Novo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Sao_Tome
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Timbuktu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Tripoli
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Tunis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Africa\Windhoek
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Adak
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Anchorage
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Anguilla
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Antigua
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Araguaina
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Aruba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Asuncion
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Atikokan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Atka
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Bahia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Bahia_Banderas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Barbados
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Belem
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Belize
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Blanc-Sablon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Boa_Vista
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Bogota
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Boise
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Buenos_Aires
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cambridge_Bay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Campo_Grande
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cancun
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Caracas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Catamarca
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cayenne
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cayman
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Chicago
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Chihuahua
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Ciudad_Juarez
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Coral_Harbour
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cordoba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Costa_Rica
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Coyhaique
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Creston
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Cuiaba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Curacao
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Danmarkshavn
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Dawson
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Dawson_Creek
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Denver
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Detroit
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Dominica
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Edmonton
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Eirunepe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\El_Salvador
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Ensenada
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Fortaleza
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Fort_Nelson
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Fort_Wayne
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Glace_Bay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Godthab
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Goose_Bay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Grand_Turk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Grenada
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Guadeloupe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Guatemala
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Guayaquil
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Guyana
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Halifax
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Havana
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Hermosillo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indianapolis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Inuvik
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Iqaluit
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Jamaica
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Jujuy
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Juneau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Knox_IN
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Kralendijk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\La_Paz
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Lima
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Los_Angeles
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Louisville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Lower_Princes
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Maceio
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Managua
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Manaus
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Marigot
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Martinique
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Matamoros
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Mazatlan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Mendoza
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Menominee
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Merida
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Metlakatla
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Mexico_City
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Miquelon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Moncton
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Monterrey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Montevideo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Montreal
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Montserrat
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Nassau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\New_York
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Nipigon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Nome
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Noronha
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Nuuk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Ojinaga
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Panama
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Pangnirtung
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Paramaribo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Phoenix
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Port-au-Prince
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Porto_Acre
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Porto_Velho
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Port_of_Spain
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Puerto_Rico
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Punta_Arenas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Rainy_River
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Rankin_Inlet
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Recife
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Regina
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Resolute
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Rio_Branco
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Rosario
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Santarem
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Santa_Isabel
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Santiago
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Santo_Domingo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Sao_Paulo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Scoresbysund
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Shiprock
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Sitka
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Barthelemy
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Johns
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Kitts
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Lucia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Thomas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\St_Vincent
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Swift_Current
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Tegucigalpa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Thule
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Thunder_Bay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Tijuana
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Toronto
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Tortola
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Vancouver
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Virgin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Whitehorse
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Winnipeg
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Yakutat
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Yellowknife
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Buenos_Aires
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Catamarca
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\ComodRivadavia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Cordoba
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Jujuy
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\La_Rioja
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Mendoza
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Rio_Gallegos
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Salta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\San_Juan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\San_Luis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Tucuman
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Argentina\Ushuaia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Indianapolis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Knox
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Marengo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Petersburg
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Tell_City
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Vevay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Vincennes
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Indiana\Winamac
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Kentucky\Louisville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\Kentucky\Monticello
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\North_Dakota\Beulah
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\North_Dakota\Center
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\America\North_Dakota\New_Salem
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Casey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Davis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\DumontDUrville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Macquarie
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Mawson
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\McMurdo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Palmer
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Rothera
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\South_Pole
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Syowa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Troll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Antarctica\Vostok
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Arctic\Longyearbyen
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Aden
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Almaty
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Amman
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Anadyr
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Aqtau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Aqtobe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ashgabat
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ashkhabad
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Atyrau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Baghdad
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Bahrain
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Baku
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Bangkok
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Barnaul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Beirut
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Bishkek
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Brunei
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Calcutta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Chita
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Choibalsan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Chongqing
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Chungking
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Colombo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Dacca
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Damascus
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Dhaka
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Dili
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Dubai
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Dushanbe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Famagusta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Gaza
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Harbin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Hebron
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Hong_Kong
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Hovd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ho_Chi_Minh
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Irkutsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Istanbul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Jakarta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Jayapura
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Jerusalem
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kabul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kamchatka
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Karachi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kashgar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kathmandu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Katmandu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Khandyga
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kolkata
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Krasnoyarsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kuala_Lumpur
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kuching
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Kuwait
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Macao
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Macau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Magadan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Makassar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Manila
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Muscat
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Nicosia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Novokuznetsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Novosibirsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Omsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Oral
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Phnom_Penh
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Pontianak
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Pyongyang
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Qatar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Qostanay
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Qyzylorda
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Rangoon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Riyadh
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Saigon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Sakhalin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Samarkand
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Seoul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Shanghai
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Singapore
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Srednekolymsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Taipei
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tashkent
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tbilisi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tehran
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tel_Aviv
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Thimbu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Thimphu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tokyo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Tomsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ujung_Pandang
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ulaanbaatar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ulan_Bator
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Urumqi
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Ust-Nera
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Vientiane
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Vladivostok
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Yakutsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Yangon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Yekaterinburg
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Asia\Yerevan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Azores
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Bermuda
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Canary
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Cape_Verde
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Faeroe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Faroe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Jan_Mayen
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Madeira
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Reykjavik
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\South_Georgia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\Stanley
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Atlantic\St_Helena
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\ACT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Adelaide
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Brisbane
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Broken_Hill
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Canberra
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Currie
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Darwin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Eucla
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Hobart
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\LHI
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Lindeman
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Lord_Howe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Melbourne
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\North
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\NSW
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Perth
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Queensland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\South
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Sydney
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Tasmania
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Victoria
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\West
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Australia\Yancowinna
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Brazil\Acre
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Brazil\DeNoronha
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Brazil\East
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Brazil\West
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Atlantic
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Central
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Eastern
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Mountain
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Newfoundland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Pacific
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Saskatchewan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Canada\Yukon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Chile\Continental
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Chile\EasterIsland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+1
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+10
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+11
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+12
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+2
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+3
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+4
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+5
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+6
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+7
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+8
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT+9
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-1
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-10
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-11
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-12
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-13
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-14
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-2
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-3
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-4
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-5
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-6
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-7
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-8
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT-9
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\GMT0
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\Greenwich
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\UCT
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\Universal
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\UTC
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Etc\Zulu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Amsterdam
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Andorra
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Astrakhan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Athens
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Belfast
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Belgrade
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Berlin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Bratislava
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Brussels
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Bucharest
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Budapest
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Busingen
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Chisinau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Copenhagen
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Dublin
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Gibraltar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Guernsey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Helsinki
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Isle_of_Man
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Istanbul
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Jersey
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Kaliningrad
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Kiev
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Kirov
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Kyiv
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Lisbon
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Ljubljana
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\London
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Luxembourg
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Madrid
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Malta
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Mariehamn
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Minsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Monaco
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Moscow
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Nicosia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Oslo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Paris
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Podgorica
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Prague
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Riga
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Rome
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Samara
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\San_Marino
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Sarajevo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Saratov
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Simferopol
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Skopje
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Sofia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Stockholm
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Tallinn
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Tirane
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Tiraspol
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Ulyanovsk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Uzhgorod
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Vaduz
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Vatican
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Vienna
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Vilnius
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Volgograd
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Warsaw
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Zagreb
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Zaporozhye
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Europe\Zurich
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Antananarivo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Chagos
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Christmas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Cocos
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Comoro
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Kerguelen
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Mahe
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Maldives
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Mauritius
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Mayotte
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Indian\Reunion
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Mexico\BajaNorte
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Mexico\BajaSur
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Mexico\General
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Apia
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Auckland
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Bougainville
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Chatham
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Chuuk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Easter
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Efate
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Enderbury
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Fakaofo
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Fiji
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Funafuti
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Galapagos
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Gambier
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Guadalcanal
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Guam
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Honolulu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Johnston
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Kanton
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Kiritimati
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Kosrae
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Kwajalein
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Majuro
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Marquesas
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Midway
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Nauru
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Niue
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Norfolk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Noumea
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Pago_Pago
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Palau
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Pitcairn
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Pohnpei
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Ponape
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Port_Moresby
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Rarotonga
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Saipan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Samoa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Tahiti
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Tarawa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Tongatapu
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Truk
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Wake
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Wallis
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\Pacific\Yap
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Alaska
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Aleutian
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Arizona
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Central
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\East-Indiana
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Eastern
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Hawaii
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Indiana-Starke
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Michigan
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Mountain
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Pacific
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\tzdata\zoneinfo\US\Samoa
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\js\api.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\js\customize.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\js\finish.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\js\lib\dom_json.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\js\lib\polyfill.js
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\Microsoft.Web.WebView2.Core.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\Microsoft.Web.WebView2.WinForms.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\pywebview-android.jar
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\WebBrowserInterop.x64.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\WebBrowserInterop.x86.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\runtimes\win-arm64\native\WebView2Loader.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\runtimes\win-x64\native\WebView2Loader.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\webview\lib\runtimes\win-x86\native\WebView2Loader.dll
+   Compressing: C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist\BDOTradeCalc\_internal\yaml\_yaml.cp314-win_amd64.pyd
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (22.406 sec). Resulting Setup program filename is:
+C:\Users\cwt28\Documents\BDO 무역계산기\bdo-trade-web\dist_installer\BDOTradeCalcSetup.exe
+Done: dist_installer\BDOTradeCalcSetup.exe
+����Ϸ��� �ƹ� Ű�� �����ʽÿ� . . . 

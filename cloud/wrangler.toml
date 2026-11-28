@@ -1,0 +1,15 @@
+name = "bdo-trade"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./web"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bdo-trade-db"
+database_id = "c1b34f8e-8411-49e8-aa54-819a13a49404"
+
