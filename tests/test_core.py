@@ -13,8 +13,8 @@ def test_ordered_boxes():
     o = core.ordered_boxes(DB, "광석류")[:4]
     assert o == ["설원 비취 상자", "설원 흑요석 상자", "바나듐 주괴 상자", "티타늄 주괴 상자"]
     assert core.ordered_boxes(DB, "목재류")[:3] == ["설원 목재 상자", "딱총나무 원목 상자", "야자수 원목 상자"]
-    assert core.ordered_boxes(DB, "버섯류")[:3] == ["호랑이 버섯 상자", "특상품 호랑이 버섯 상자", "점쟁이 버섯 상자"]
-    assert core.ordered_boxes(DB, "작물류")[:5] == ["특상품 마늘 상자", "특상품 후추 상자", "특상품 양파 상자", "딸기 상자", "특상품 딸기 상자"]
+    assert core.ordered_boxes(DB, "버섯류")[:3] == ["호랑이 버섯 상자", "고급 호랑이 버섯 상자", "특상품 호랑이 버섯 상자"]
+    assert core.ordered_boxes(DB, "작물류")[:5] == ["특상품 마늘 상자", "특상품 후추 상자", "특상품 양파 상자", "딸기 상자", "고급 딸기 상자"]
     for c in core.CATEGORIES:  # 누락/중복 없음
         o = core.ordered_boxes(DB, c)
         assert sorted(o) == sorted(DB[c]) and len(set(o)) == len(o)
@@ -27,12 +27,12 @@ def test_revenue_matches_legacy_formula():
 
 
 def test_evaluate_routes():
-    box = DB["작물류"]["특상품 해바라기 상자"]
-    prices = {4901: 1000, 7342: 7000, 7308: 500}  # 고급 ID 없음(0)
+    box = DB["광석류"]["진은 주괴 상자"]
+    prices = {4901: 1000, 4263: 7000, 4206: 500}  # 고급 시세 없음
     r = core.evaluate_box(box, prices, 200000)
     assert [x["label"] for x in r] == ["최종품 구매", "고급 가공", "일반 가공"]
     assert r[0]["cost"] == 7000 * 10 + 1000 and r[0]["ok"]
-    assert not r[1]["ok"]                      # 고급 ID 미입력
+    assert not r[1]["ok"]                      # 고급 시세 없음
     assert r[2]["cost"] == 500 * 80 + 1000 and r[2]["ok"]   # 일반 8배
     assert r[2]["rows"][0]["qty"] == 80
     assert core.best_index(r) == 2
@@ -56,10 +56,10 @@ def test_merge_keeps_user_values(tmp_path):
             for m in b["materials"]:
                 m.pop("alt", None)
     user["작물류"]["해바라기 상자"]["basePrice"] = 777  # 사용자 수정
-    seed["작물류"]["특상품 해바라기 상자"]["materials"][0]["alt"][0]["id"] = 9999
+    seed["광석류"]["진은 주괴 상자"]["materials"][0]["alt"][0]["id"] = 9999
     assert core.merge_seed(user, seed)
     assert user["작물류"]["해바라기 상자"]["basePrice"] == 777
-    assert user["작물류"]["특상품 해바라기 상자"]["materials"][0]["alt"][0]["id"] == 9999
+    assert user["광석류"]["진은 주괴 상자"]["materials"][0]["alt"][0]["id"] == 9999
     assert not core.merge_seed(user, seed)  # 멱등
 
 
@@ -72,7 +72,7 @@ def test_load_db_creates_and_uses_legacy(tmp_path):
     legacy = tmp_path / "legacy.json"; legacy.write_text(json.dumps(legacy_db, ensure_ascii=False), encoding="utf-8")
     db = core.load_db(tmp_path / "active.json", seed, legacy=legacy)
     assert db["작물류"]["해바라기 상자"]["basePrice"] == 4242            # 기존 수정값 계승
-    assert db["작물류"]["특상품 해바라기 상자"]["materials"][0]["alt"]    # 신규 alt 병합
+    assert db["광석류"]["진은 주괴 상자"]["materials"][0]["alt"]    # 신규 alt 병합
     assert (tmp_path / "active.json").exists()
 
 
@@ -176,8 +176,8 @@ def test_user_ids_applied_and_missing_grades_removed():
         ("고급", "녹아내린 철 조각", 4051), ("고급", "석탄", 4007), ("일반", "철 광석", 4001), ("일반", "석탄", 4007)]
     assert DB["광석류"]["진은 상자"]["materials"][0] == {"id": 4206, "name": "진은", "amount": 10}
     assert [a["name"] for a in DB["광석류"]["진은 주괴 상자"]["materials"][0]["alt"]] == ["녹아내린 진은 조각", "진은"]
-    for n in ("꾀꼬리", "붉은 점박이 광대", "상황", "망태"):          # 고급 품목이 시장에 없음 → 일반 경로만
-        assert [a["tier"] for a in DB["버섯류"][f"특상품 {n} 버섯 상자"]["materials"][0]["alt"]] == ["일반"], n
+    for n in ("꾀꼬리", "붉은 점박이 광대", "상황", "망태"):          # 고급 품목이 시장에 없음 → 고급 상자는 만들지 않음
+        assert f"고급 {n} 버섯 상자" not in DB["버섯류"], n
 
 
 def test_merge_fills_blank_material_id_on_version_bump():
@@ -225,3 +225,15 @@ def test_version_sync_and_stock_tiers():
     assert pkg == version.VERSION
     assert updater.parse_ver("v1.2.0") > updater.parse_ver("1.1.9") and updater.parse_ver("1.10.0") > updater.parse_ver("1.9.9")
     assert not updater.parse_ver("1.1.0") > updater.parse_ver("1.1.0")
+
+
+def test_crop_boxes_have_no_processing_and_old_alt_is_removed():
+    for cat in ("작물류", "버섯류"):
+        for n, b in DB[cat].items():
+            assert all("alt" not in m for m in b["materials"]), n
+    assert DB["작물류"]["고급 당근 상자"]["box_id"] == 7551
+    old = json.loads(json.dumps(DB))
+    old["_meta"]["alt_version"] = 6
+    old["작물류"]["특상품 당근 상자"]["materials"][0]["alt"] = [{"tier": "고급", "name": "고급 당근", "id": 54004}]
+    assert core.merge_seed(old, DB)
+    assert "alt" not in old["작물류"]["특상품 당근 상자"]["materials"][0]

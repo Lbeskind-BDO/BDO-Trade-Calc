@@ -208,15 +208,17 @@ def create_app(data_dir=None, provider=None, frontend_dist=None, token=None, exi
                 continue
             routes = core.apply_stock(core.evaluate_box(b, prices, core.revenue_of(b, lvl, dist)), stocks, count)
             stk = {"일반": None, "고급": None, "최상급": None}      # 등급별 병목 재료의 거래소 재고(개수)
+            ct = core.crate_tier(cat, n)                            # 작물·버섯: 상자 이름이 곧 등급(가공 없음)
+            tk = lambda t: t or ct or "최상급"
             for r_ in routes:
-                stk[{None: "최상급"}.get(r_["tier"], r_["tier"])] = {"n": r_.get("limit_stock"), "short": bool(r_["short"])}
+                stk[tk(r_["tier"])] = {"n": r_.get("limit_stock"), "short": bool(r_["short"])}
             okr = [r for r in routes if r["ok"]]
             avail = [r for r in okr if not r["short"]]
             pool = avail if (skip and avail) else okr
             if pool:
                 r = max(pool, key=lambda x: x["profit"])
-                rows.append({"box": n, "route": r["label"].split(" ")[0], "cost": r["cost"], "profit": r["profit"],
-                             "rate": r["rate"], "ok": True, "short": r["short"], "stk": stk, "rt": {None: "최상급"}.get(r["tier"], r["tier"]), "out": bool(skip and not avail), "cat": cat})
+                rows.append({"box": n, "route": ({"일반": "일반", "고급": "고급", "최상급": "특상품"}[ct] if ct and r["tier"] is None else r["label"].split(" ")[0]), "cost": r["cost"], "profit": r["profit"],
+                             "rate": r["rate"], "ok": True, "short": r["short"], "stk": stk, "rt": tk(r["tier"]), "out": bool(skip and not avail), "cat": cat})
             else:
                 rows.append({"box": n, "route": None, "cost": None, "profit": None, "rate": None, "ok": False, "short": [], "stk": stk, "rt": None, "out": False, "cat": cat})
         rows.sort(key=lambda x: (x["ok"] and not x["out"], x["profit"] or 0), reverse=True)

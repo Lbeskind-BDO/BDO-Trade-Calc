@@ -30,14 +30,14 @@ with sync_playwright() as p:
 
     pg.get_by_test_id("cat").get_by_role("button", name="작물류").click()
     expect(pg.get_by_test_id("chips").locator("button").first).to_have_text("특상품 마늘 상자"); ok("작물류 순서")
-    pg.get_by_test_id("chips").get_by_role("button", name="특상품 여명초 상자", exact=True).click()
-    expect(pg.get_by_test_id("routes").locator("tbody tr")).to_have_count(3); ok("가공 경로 3개 표시")
+    names = pg.get_by_test_id("chips").locator("button").all_inner_texts()
+    assert names.index("고급 당근 상자") == names.index("당근 상자") + 1 == names.index("특상품 당근 상자") - 1, names   # 일반 → 고급 → 특상품
+    pg.get_by_test_id("chips").get_by_role("button", name="고급 당근 상자", exact=True).click()
+    expect(pg.get_by_test_id("routes").locator("tbody tr")).to_have_count(1); ok("작물·버섯은 가공 경로 없이 1개(상자별 등급)")
     expect(pg.get_by_test_id("status")).to_contain_text("시세 갱신")
     rows = pg.get_by_test_id("routes").locator("tbody tr")
-    assert "ID/시세 필요" not in rows.nth(0).inner_text() and "ID/시세 필요" not in rows.nth(2).inner_text()  # 최종/일반 정상
-    assert "고급 가공" in rows.nth(1).inner_text() and "ID/시세 필요" in rows.nth(1).inner_text()  # 고급 ID 미입력
-    assert "★" in rows.nth(0).inner_text() + rows.nth(2).inner_text()
-    ok("고급 ID 없으면 경고")
+    assert "ID/시세 필요" not in rows.nth(0).inner_text() and "★" in rows.nth(0).inner_text()
+    ok("고급 당근 상자 정상 계산")
     pg.screenshot(path="/tmp/shot_calc.png", full_page=True)
 
     pg.get_by_test_id("dept").get_by_role("button", name="벨리아").click()
@@ -61,8 +61,8 @@ with sync_playwright() as p:
     pg.get_by_test_id("rank-table").locator("tbody tr").first.click()
     expect(pg.get_by_test_id("calc-panel")).to_be_visible(); ok("순위 행 클릭 → 계산 탭 이동")
 
-    pg.get_by_test_id("cat").get_by_role("button", name="작물류").click()
-    pg.get_by_test_id("chips").get_by_role("button", name="특상품 여명초 상자", exact=True).click()
+    pg.get_by_test_id("cat").get_by_role("button", name="광석류").click()
+    pg.get_by_test_id("chips").get_by_role("button", name="진은 주괴 상자", exact=True).click()
     for _ in range(4): pg.get_by_test_id("logo").click()
     pg.get_by_test_id("pw-input").fill("testpw"); pg.get_by_test_id("pw-ok").click()
     pg.get_by_test_id("edit-btn").click()
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     ok("수정창에서 고급 ID 저장 → 경로 활성화")
 
     pg.reload()
-    expect(pg.get_by_test_id("chips").locator("button.on")).to_have_text("특상품 여명초 상자")
+    expect(pg.get_by_test_id("chips").locator("button.on")).to_have_text("진은 주괴 상자")
     expect(pg.get_by_test_id("lv-title").locator("button.on")).to_have_text("명장"); expect(pg.get_by_test_id("lv-sub").locator("button.on")).to_have_text("12"); ok("선택값·펼침 상태 새로고침 후 복원")
     pg.get_by_test_id("lv-toggle").click(); expect(pg.get_by_test_id("lv-toggle")).to_contain_text("명장 12"); ok("접으면 현재 레벨 요약 표시")
     b.close()

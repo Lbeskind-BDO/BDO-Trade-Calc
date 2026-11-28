@@ -61,6 +61,13 @@ FIRST_BOXES = {
 }
 
 
+def crate_tier(cat, name):
+    """작물·버섯 상자는 가공이 없어 상자 이름이 곧 등급: 일반 / 고급 / 최상급(특상품). 그 외 카테고리는 None."""
+    if cat not in ("작물류", "버섯류"):
+        return None
+    return "최상급" if name.startswith("특상품") else "고급" if name.startswith("고급 ") else "일반"
+
+
 def ordered_boxes(db, cat):
     names = list(db.get(cat, {}).keys())
     norm = {n.replace(" ", ""): n for n in names}
@@ -69,10 +76,11 @@ def ordered_boxes(db, cat):
         n = norm.get(want.replace(" ", ""))
         if n and n not in first:
             first.append(n)
-            if cat in ("작물류", "버섯류") and not n.startswith("특상품"):
-                twin = norm.get(("특상품 " + n).replace(" ", ""))
-                if twin and twin not in first:
-                    first.append(twin)
+            if cat in ("작물류", "버섯류") and not n.startswith(("특상품", "고급 ")):
+                for pre in ("고급 ", "특상품 "):
+                    twin = norm.get((pre + n).replace(" ", ""))
+                    if twin and twin not in first:
+                        first.append(twin)
     return first + [n for n in names if n not in first]
 
 
@@ -114,6 +122,9 @@ def merge_seed(db, seed):
                     local[i]["id"], local[i]["name"] = sm["id"], sm["name"]   # 비어 있던 재료 ID/이름 채우기
                     changed = True
                 salt = sm.get("alt")
+                if replace and not salt and i < len(local) and local[i].get("name") == sm.get("name") and "alt" in local[i]:
+                    del local[i]["alt"]          # seed에서 가공 경로를 없앤 재료(작물·버섯)
+                    changed = True
                 if not salt or i >= len(local) or local[i].get("name") != sm.get("name"):
                     continue
                 if "alt" not in local[i]:

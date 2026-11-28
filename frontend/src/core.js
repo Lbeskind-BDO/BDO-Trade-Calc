@@ -31,6 +31,12 @@ export function boxIds(box) {
   return ids
 }
 
+// 작물·버섯 상자는 가공이 없어 상자 이름이 곧 등급
+export function crateTier(cat, name) {
+  if (cat !== '작물류' && cat !== '버섯류') return null
+  return name.startsWith('특상품') ? '최상급' : name.startsWith('고급 ') ? '고급' : '일반'
+}
+
 export function orderedBoxes(db, cat) {
   const names = Object.keys(db[cat] || {})
   const norm = new Map(names.map((n) => [n.replace(/ /g, ''), n]))
@@ -39,9 +45,11 @@ export function orderedBoxes(db, cat) {
     const n = norm.get(want.replace(/ /g, ''))
     if (n && !first.includes(n)) {
       first.push(n)
-      if ((cat === '작물류' || cat === '버섯류') && !n.startsWith('특상품')) {
-        const twin = norm.get(('특상품 ' + n).replace(/ /g, ''))
-        if (twin && !first.includes(twin)) first.push(twin)
+      if ((cat === '작물류' || cat === '버섯류') && !n.startsWith('특상품') && !n.startsWith('고급 ')) {
+        for (const pre of ['고급 ', '특상품 ']) {
+          const twin = norm.get((pre + n).replace(/ /g, ''))
+          if (twin && !first.includes(twin)) first.push(twin)
+        }
       }
     }
   }
@@ -115,13 +123,15 @@ export function rankRows(db, cat, prices, stocks, lvl, dist, count = 10, skip = 
     if ((b.basePrice || 0) <= 0) continue
     const routes = applyStock(evaluateBox(b, prices, revenueOf(b, lvl, dist)), stocks, count)
     const stk = { 일반: null, 고급: null, 최상급: null }
-    for (const r of routes) stk[r.tier || '최상급'] = { n: r.limitStock, short: r.short.length > 0 }
+    const ct = crateTier(cat, n)
+    const tk = (t) => t || ct || '최상급'
+    for (const r of routes) stk[tk(r.tier)] = { n: r.limitStock, short: r.short.length > 0 }
     const okr = routes.filter((r) => r.ok)
     const avail = okr.filter((r) => !r.short.length)
     const pool = skip && avail.length ? avail : okr
     if (pool.length) {
       const r = pool.reduce((a, c) => (c.profit > a.profit ? c : a))
-      rows.push({ box: n, route: r.label.split(' ')[0], cost: r.cost, profit: r.profit, rate: r.rate, ok: true, short: r.short, stk, rt: r.tier || '최상급', out: !!(skip && !avail.length), cat })
+      rows.push({ box: n, route: ct && !r.tier ? { 일반: '일반', 고급: '고급', 최상급: '특상품' }[ct] : r.label.split(' ')[0], cost: r.cost, profit: r.profit, rate: r.rate, ok: true, short: r.short, stk, rt: tk(r.tier), out: !!(skip && !avail.length), cat })
     } else rows.push({ box: n, route: null, cost: null, profit: null, rate: null, ok: false, short: [], stk, rt: null, out: false, cat })
   }
   return rows.sort((a, b) => ((b.ok && !b.out) - (a.ok && !a.out)) || ((b.profit || 0) - (a.profit || 0)))

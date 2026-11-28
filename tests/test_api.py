@@ -4,13 +4,13 @@ from fastapi.testclient import TestClient
 from backend.main import create_app
 from backend import core
 
-SEL = dict(dept="그라나", dest="남포무들마을", level_title="도인", level_sub=1, cat="작물류", box="특상품 해바라기 상자")
+SEL = dict(dept="그라나", dest="남포무들마을", level_title="도인", level_sub=1, cat="광석류", box="진은 주괴 상자")
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("BDO_NO_SYNC", "1")
-    table = {4901: 1000, 7342: 7000, 7308: 500}
+    table = {4901: 1000, 4263: 7000, 4206: 500}
     prov = core.MockProvider(table)
     app = create_app(data_dir=tmp_path, provider=prov, frontend_dist=tmp_path / "none")
     return TestClient(app), tmp_path
@@ -37,7 +37,7 @@ def test_meta(client):
 def test_calc(client):
     c, _ = client
     r = c.post("/api/calc", json=SEL).json()
-    assert r["revenue"] == core.revenue_of({"basePrice": 73720}, 81, 121.3)
+    assert r["revenue"] == core.revenue_of({"basePrice": 769731}, 81, 121.3)
     assert [x["tier"] for x in r["routes"]] == [None, "고급", "일반"]
     assert r["routes"][2]["ok"] and r["best"] == 2
 
@@ -94,12 +94,12 @@ def test_selection_is_remembered(client):
 def test_edit_box_persists_and_changes_calc(client):
     c, tmp = client
     unlock(c)
-    b = c.get("/api/box", params=dict(cat="작물류", name="특상품 해바라기 상자")).json()
+    b = c.get("/api/box", params=dict(cat="광석류", name="진은 주괴 상자")).json()
     mats = b["materials"]; mats[0]["alt"][0]["id"] = 7000  # 고급 ID 입력
-    r = c.put("/api/box", json=dict(cat="작물류", name="특상품 해바라기 상자", box_id=0, basePrice=80000, bsp=1, materials=mats))
+    r = c.put("/api/box", json=dict(cat="광석류", name="진은 주괴 상자", box_id=55433, basePrice=80000, bsp=1, materials=mats))
     assert r.status_code == 200
     saved = json.loads((tmp / "bdo_trade_db.json").read_text(encoding="utf-8"))
-    assert saved["작물류"]["특상품 해바라기 상자"]["basePrice"] == 80000
+    assert saved["광석류"]["진은 주괴 상자"]["basePrice"] == 80000
     res = c.post("/api/calc", json=SEL).json()
     row = res["routes"][1]["rows"][0]
     assert row["qty"] == 40 and row["price"] > 0 and res["routes"][1]["ok"]  # 고급 ID 입력 후 경로 활성화
@@ -124,15 +124,15 @@ def test_top_skips_boxes_without_stock_and_can_show_them(tmp_path, monkeypatch):
     skip = c.post("/api/top", json={**body, "skip_short": True}).json()["cats"]
     assert all(v["rows"] == [] and v["out"] > 0 for v in skip.values())
     show = c.post("/api/top", json={**body, "skip_short": False}).json()["cats"]
-    rows = show["작물류"]["rows"]
-    assert rows and all("블랙스톤 가루" in r["short"] for r in rows) and show["작물류"]["out"] == 0
+    rows = show["광석류"]["rows"]
+    assert rows and all("블랙스톤 가루" in r["short"] for r in rows) and show["광석류"]["out"] == 0
 
 
 def test_calc_marks_short_materials_by_needed_count(tmp_path, monkeypatch):
-    c = make_client(tmp_path, monkeypatch, {7342: 100})                    # 재고 100개
+    c = make_client(tmp_path, monkeypatch, {4263: 100})                    # 재고 100개
     for count, expect_short in ((10, False), (11, True)):                  # 상자 1개당 10개 필요 → 10개=100(충분), 11개=110(부족)
         r = c.post("/api/calc", json={**SEL, "count": count}).json()
-        rows = [x for rt in r["routes"] for x in rt["rows"] if x["id"] == 7342]
+        rows = [x for rt in r["routes"] for x in rt["rows"] if x["id"] == 4263]
         assert rows and all(x["short"] is expect_short for x in rows) and all(x["stock"] == 100 for x in rows)
 
 
@@ -197,3 +197,23 @@ def test_license_gate_activation_and_revoke(tmp_path):
     assert L.licensed() is False
     hws = {b["hw"] for p, b in calls if p == "/api/device/activate"}
     assert len(hws) == 1 and len(next(iter(hws))) == 32                      # 기기 고유값은 항상 동일(재설치해도 같은 기기)
+
+
+def test_crate_tiers_for_crops_and_mushrooms(client):
+    """작물·버섯은 가공이 없음: 일반/고급/특상품 상자가 각각 같은 등급 재료 10개로 만들어지는 별개의 상자."""
+    c, _ = client
+    for cat, base in (("작물류", "당근"), ("버섯류", "송아리 버섯")):
+        names = [f"{base} 상자", f"고급 {base} 상자", f"특상품 {base} 상자"]
+        for n, tier in zip(names, ("일반", "고급", "최상급")):
+            b = c.get("/api/box", params=dict(cat=cat, name=n)).json()
+            assert len(b["materials"]) == 1 and b["materials"][0]["amount"] == 10 and "alt" not in b["materials"][0], n
+            assert core.crate_tier(cat, n) == tier
+            r = c.post("/api/calc", json={**SEL, "cat": cat, "box": n}).json()
+            assert len(r["routes"]) == 1 and r["routes"][0]["rows"][0]["qty"] == 10
+    hb = c.get("/api/box", params=dict(cat="작물류", name="고급 당근 상자")).json()
+    assert hb["box_id"] == 7551 and hb["basePrice"] == 8400 and hb["materials"][0]["id"] == 54004
+    rows = c.post("/api/rank", json={**SEL, "skip_short": False}).json()["rows"]
+    r1 = next(x for x in rows if x["box"] == "고급 당근 상자")
+    assert r1["rt"] == "고급" and r1["route"] == "고급" and r1["stk"]["고급"] is not None and r1["stk"]["일반"] is None and r1["stk"]["최상급"] is None
+    r2 = next(x for x in rows if x["box"] == "특상품 당근 상자")
+    assert r2["rt"] == "최상급" and r2["route"] == "특상품"
