@@ -4,6 +4,31 @@ import { api, post, saveSel, IS_CLOUD } from './net.js'
 import { UpdateBar, InstallBtn } from './Extras.jsx'
 
 const TIERS = ['일반', '고급', '최상급']
+
+// 전체 순위 정렬: 헤더 클릭 = 방향 전환, ▲(오름차순)/▼(내림차순) 직접 클릭도 가능. 값이 없는 행('-')은 항상 맨 아래.
+const CAT_ORDER = { 광석류: 0, 목재류: 1, 작물류: 2, 버섯류: 3 }
+const ROUTE_ORDER = { 특상품: 0, 최종품: 0, 고급: 1, 일반: 2 }          // 최적 경로: 특상품(최종품) → 고급 → 일반 → '-'
+const RANK_COLS = [
+  { k: 'no', label: '#', get: (r, i) => i },
+  { k: 'box', label: '상자', get: (r) => r.box, text: true },
+  { k: 'cat', label: '분류', get: (r) => CAT_ORDER[r.cat] ?? 9 },
+  { k: 'route', label: '최적 경로', get: (r) => (r.route == null ? null : ROUTE_ORDER[r.route] ?? 2) },
+  ...TIERS.map((t) => ({ k: 'stk' + t, label: t + ' 재고', r: true, get: (r) => (r.stk?.[t] == null ? null : r.stk[t].n) })),
+  { k: 'cost', label: '원가', r: true, get: (r) => r.cost },
+  { k: 'profit', label: '순수익', r: true, get: (r) => (r.ok ? r.profit : null) },
+  { k: 'rate', label: '수익률', r: true, get: (r) => r.rate },
+]
+function sortRank(rows, { k, d }) {
+  const col = RANK_COLS.find((c) => c.k === k) || RANK_COLS[0]
+  const list = rows.map((r, i) => ({ r, i, v: col.get(r, i) }))
+  list.sort((a, b) => {
+    const an = a.v == null, bn = b.v == null
+    if (an || bn) return an === bn ? a.i - b.i : an ? 1 : -1
+    const c = col.text ? String(a.v).localeCompare(String(b.v), 'ko') : a.v - b.v
+    return (c !== 0 ? (d === 'asc' ? c : -c) : a.i - b.i)
+  })
+  return list
+}
 // 재고 개수 표기: 1만 미만은 정확한 수, 그 이상은 '12.3만' 식으로 줄임(마우스를 올리면 정확한 수)
 const kfmt = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString('ko-KR'))
 // 거래소 재고(개수)를 일반/고급/최상급으로 나눠 표시 — 병목 재료 기준, 부족한 등급은 빨강, 추천 경로 등급은 강조
@@ -93,6 +118,7 @@ export default function App() {
   const [top, setTop] = useState(null)
   const [calc, setCalc] = useState(null)
   const [rank, setRank] = useState(null)
+  const [rsort, setRsort] = useState({ k: 'no', d: 'asc' })
   const [route, setRoute] = useState(0)
   const [status, setStatus] = useState('')
   const [tick, setTick] = useState(0)
@@ -186,10 +212,9 @@ export default function App() {
     <div className={SHELL ? 'scroller scroll' : 'scroller'}>
     <div className="app">
       <UpdateBar busy={editing || unlocking} />
-      <h1><img src="/icons/image_10.png" alt="" className="logo" onClick={logoClick} data-testid="logo" />가공무역 수익 계산기</h1>
-
       <div className="layout">
       <aside className="side">
+      <h1><img src="/icons/image_10.png" alt="" className="logo" onClick={logoClick} data-testid="logo" />가공무역 수익 계산기</h1>
       <section>
         <h3>출발 마을</h3>
         <IconGrid items={meta.villages} value={sel.dept} onPick={(dept) => set({ dept })} testid="dept" />
@@ -339,9 +364,16 @@ export default function App() {
           <p className="hint">선택한 출발/도착 마을·레벨 기준, 모든 카테고리 상자의 최적 경로 순수익 순위 · 재고 = 등급별 거래소 재고 개수(병목 재료 기준, 빨강 = 부족) (행 클릭 = 해당 상자 계산)</p>
           <div className="scroll rank-scroll">
             <table data-testid="rank-table">
-              <thead><tr><th>#</th><th>상자</th><th>분류</th><th>최적 경로</th><th className="r">일반 재고</th><th className="r">고급 재고</th><th className="r">최상급 재고</th><th className="r">원가</th><th className="r">순수익</th><th className="r">수익률</th></tr></thead>
+              <thead><tr>{RANK_COLS.map((c) => (
+                <th key={c.k} className={'sortable' + (c.r ? ' r' : '')} onClick={() => setRsort((p) => ({ k: c.k, d: p.k === c.k && p.d === 'asc' ? 'desc' : 'asc' }))} data-testid={'sort-' + c.k}>
+                  {c.label}
+                  <span className="sortarrows">
+                    <i className={rsort.k === c.k && rsort.d === 'asc' ? 'on' : ''} title="오름차순" onClick={(e) => { e.stopPropagation(); setRsort({ k: c.k, d: 'asc' }) }}>▲</i>
+                    <i className={rsort.k === c.k && rsort.d === 'desc' ? 'on' : ''} title="내림차순" onClick={(e) => { e.stopPropagation(); setRsort({ k: c.k, d: 'desc' }) }}>▼</i>
+                  </span>
+                </th>))}</tr></thead>
               <tbody>
-                {(rank || []).map((r, i) => (
+                {sortRank(rank || [], rsort).map(({ r, i }) => (
                   <tr key={r.box} className={!r.ok || r.out ? 'warn' : r.profit >= 0 ? 'good' : 'bad'}
                       onClick={() => { set({ cat: r.cat, box: r.box }); setTab('calc') }}>
                     <td>{i + 1}</td><td>{r.box}</td><td>{r.cat}</td><td>{r.route || '-'}</td>

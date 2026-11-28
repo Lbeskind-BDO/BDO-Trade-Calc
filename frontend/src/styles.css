@@ -218,3 +218,11 @@ td.best { color: var(--gold); font-weight: 600; }
 .tabopts .cnt { width: 62px; }
 .toprow .warnrow { grid-column: 2 / -1; font-size: 11px; color: var(--red); line-height: 1.35; }
 .tabopts + .tabrefresh { margin-left: 0; }
+
+.side > h1 { margin: 4px 0 12px; }
+th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+th.sortable:hover { color: var(--fg); }
+.sortarrows { display: inline-flex; gap: 1px; margin-left: 5px; vertical-align: middle; }
+.sortarrows i { font-style: normal; font-size: 9px; line-height: 1; color: var(--mute); opacity: .45; padding: 2px 1px; cursor: pointer; }
+.sortarrows i:hover { opacity: 1; color: var(--fg); }
+.sortarrows i.on { opacity: 1; color: var(--gold); }
