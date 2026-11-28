@@ -219,8 +219,8 @@ export default function App() {
 
       <section className="fold">
         <button className="foldhead" onClick={toggleLv} aria-expanded={lvOpen} data-testid="lv-toggle">
-          <span className="car">{lvOpen ? '▾' : '▸'}</span><h3>무역 레벨 / 재고 기준</h3>
-          {!lvOpen && <span className="sum">{sel.lvTitle} {sel.lvSub} · 상자 {sel.count}개{sel.skipShort ? ' · 재고 부족 제외' : ''}</span>}
+          <span className="car">{lvOpen ? '▾' : '▸'}</span><h3>무역 레벨</h3>
+          {!lvOpen && <span className="sum">{sel.lvTitle} {sel.lvSub}</span>}
         </button>
         {lvOpen && (
           <div className="level">
@@ -235,12 +235,6 @@ export default function App() {
                 <button key={n} className={'chip sm' + (n === Number(sel.lvSub) ? ' on' : '')} onClick={() => set({ lvSub: n })}>{n}</button>
               ))}
             </div>
-            <label>필요 상자 수 <small className="hint">(거래소 재고 확인 기준)</small></label>
-            <div>
-              <input type="number" min="1" max="9999" className="cnt" value={sel.count} data-testid="count"
-                     onChange={(e) => set({ count: Math.min(Math.max(parseInt(e.target.value) || 1, 1), 9999) })} />
-              <label className="chk"><input type="checkbox" checked={sel.skipShort} onChange={(e) => set({ skipShort: e.target.checked })} data-testid="skip-short" /> 재고 부족 제외</label>
-            </div>
           </div>
         )}
       </section>
@@ -252,6 +246,11 @@ export default function App() {
         <button className={tab === 'calc' ? 'on' : ''} onClick={() => setTab('calc')} data-testid="tab-calc">계산 결과</button>
         <button className={tab === 'top' ? 'on' : ''} onClick={() => setTab('top')} data-testid="tab-top">카테고리별 TOP 10</button>
         <button className={tab === 'rank' ? 'on' : ''} onClick={() => setTab('rank')} data-testid="tab-rank">전체 순위</button>
+        <span className="tabopts" title="거래소 재고가 이 상자 수 분량에 못 미치면 재고 부족으로 표시합니다">
+          <label>필요 상자 <input type="number" min="1" max="9999" className="cnt" value={sel.count} data-testid="count"
+                 onChange={(e) => set({ count: Math.min(Math.max(parseInt(e.target.value) || 1, 1), 9999) })} />개</label>
+          <label className="chk"><input type="checkbox" checked={sel.skipShort} onChange={(e) => set({ skipShort: e.target.checked })} data-testid="skip-short" /> 재고 부족 제외</label>
+        </span>
         <button className="tabrefresh" onClick={() => { forceRef.current = true; setTick((t) => t + 1) }} data-testid="refresh" title="거래소 시세·재고를 지금 다시 불러옵니다">🔄 시세 새로고침</button>
       </div>
 
@@ -321,9 +320,10 @@ export default function App() {
                       <li key={r.box} className={'toprow ' + (r.profit >= 0 ? 'good' : 'bad')}
                           onClick={() => { set({ cat: c, box: r.box }); setTab('calc') }}>
                         <span className="no">{i + 1}</span>
-                        <span className="nm">{r.box}<small>{r.route} · 원가 {fmt(r.cost)} · {r.rate}%{r.short?.length > 0 && <em className="warnline"> · ⚠ 재고 부족: {r.short.join(', ')}</em>}</small></span>
+                        <span className="nm">{r.box}<small>{r.route} · 원가 {fmt(r.cost)} · {r.rate}%</small></span>
                         <Stk stk={r.stk} rt={r.rt} />
                         <b className="pf">{fmt(r.profit)}</b>
+                        {r.short?.length > 0 && <span className="warnrow">⚠ 재고 부족 : {r.short.join(', ')}</span>}
                       </li>
                     ))}
                   </ol>

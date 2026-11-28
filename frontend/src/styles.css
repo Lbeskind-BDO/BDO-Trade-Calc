@@ -212,3 +212,9 @@ td.best { color: var(--gold); font-weight: 600; }
 .gate input { text-align: center; min-height: 40px; }
 .gate-msg { color: var(--red); font-size: 13px; }
 .gate-wait { min-height: 100vh; }
+
+.tabopts { display: flex; align-items: center; gap: 12px; margin-left: 8px; padding: 0 10px; border-left: 1px solid var(--line); color: var(--mute); font-size: 12px; white-space: nowrap; }
+.tabopts label { display: flex; align-items: center; gap: 5px; }
+.tabopts .cnt { width: 62px; }
+.toprow .warnrow { grid-column: 2 / -1; font-size: 11px; color: var(--red); line-height: 1.35; }
+.tabopts + .tabrefresh { margin-left: 0; }
