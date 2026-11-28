@@ -195,7 +195,7 @@ def create_app(data_dir=None, provider=None, frontend_dist=None, token=None, exi
         box = get_box(s.cat, s.box)
         rev = core.revenue_of(box, level_no(s), core.distance_bonus(s.dept, s.dest))
         ids = core.box_ids(box)
-        routes = core.evaluate_box(box, provider.get_many(ids, s.force), rev)
+        routes = core.evaluate_box(box, provider.get_many(ids, s.force), rev, core.TIER_LABEL.get(core.crate_tier(s.cat, s.box, box), "최종품"))
         core.apply_stock(routes, provider.stocks(ids), s.count)
         return {"revenue": rev, "base_missing": box.get("basePrice", 0) == 0, "routes": routes,
                 "best": core.best_index(routes), "at": time.strftime("%H:%M:%S")}
@@ -206,9 +206,9 @@ def create_app(data_dir=None, provider=None, frontend_dist=None, token=None, exi
             b = db[cat][n]
             if b.get("basePrice", 0) <= 0:
                 continue
-            routes = core.apply_stock(core.evaluate_box(b, prices, core.revenue_of(b, lvl, dist)), stocks, count)
+            ct = core.crate_tier(cat, n, b)                         # 가공 없이 같은 등급 재료 10개로 만드는 상자(작물·버섯·원석/원목 상자)
+            routes = core.apply_stock(core.evaluate_box(b, prices, core.revenue_of(b, lvl, dist), core.TIER_LABEL.get(ct, "최종품")), stocks, count)
             stk = {"일반": None, "고급": None, "최상급": None}      # 등급별 병목 재료의 거래소 재고(개수)
-            ct = core.crate_tier(cat, n)                            # 작물·버섯: 상자 이름이 곧 등급(가공 없음)
             tk = lambda t: t or ct or "최상급"
             for r_ in routes:
                 stk[tk(r_["tier"])] = {"n": r_.get("limit_stock"), "short": bool(r_["short"])}
@@ -217,7 +217,7 @@ def create_app(data_dir=None, provider=None, frontend_dist=None, token=None, exi
             pool = avail if (skip and avail) else okr
             if pool:
                 r = max(pool, key=lambda x: x["profit"])
-                rows.append({"box": n, "route": ({"일반": "일반", "고급": "고급", "최상급": "특상품"}[ct] if ct and r["tier"] is None else r["label"].split(" ")[0]), "cost": r["cost"], "profit": r["profit"],
+                rows.append({"box": n, "route": r["label"].split(" ")[0], "cost": r["cost"], "profit": r["profit"],
                              "rate": r["rate"], "ok": True, "short": r["short"], "stk": stk, "rt": tk(r["tier"]), "out": bool(skip and not avail), "cat": cat})
             else:
                 rows.append({"box": n, "route": None, "cost": None, "profit": None, "rate": None, "ok": False, "short": [], "stk": stk, "rt": None, "out": False, "cat": cat})

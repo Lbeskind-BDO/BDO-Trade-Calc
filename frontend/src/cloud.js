@@ -136,7 +136,7 @@ export async function post(path, s, signal) {
     const box = getBox(s.cat, s.box)
     const rev = core.revenueOf(box, lvl, dist)
     const { prices, stocks } = await getPrices(core.boxIds(box), s.force, signal)
-    const routes = core.applyStock(core.evaluateBox(box, prices, rev), stocks, s.count || 10)
+    const routes = core.applyStock(core.evaluateBox(box, prices, rev, core.TIER_LABEL[core.crateTier(s.cat, s.box, box)] || '최종품'), stocks, s.count || 10)
     return { revenue: rev, base_missing: (box.basePrice || 0) === 0, routes, best: core.bestIndex(routes), at: clock() }
   }
   if (path === '/api/rank') {

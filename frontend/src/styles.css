@@ -132,7 +132,7 @@ footer i { font-style: normal; color: #6f6654; }
 .toprow:nth-child(-n+3) .no { color: #f0d98a; }
 .toprow .nm { display: flex; flex-direction: column; min-width: 0; }
 .toprow .nm small { color: var(--mute); font-size: 11px; }
-.toprow .pf { font-variant-numeric: tabular-nums; font-size: 14px; }
+.toprow .pf { font-variant-numeric: tabular-nums; font-size: 14px; min-width: 92px; text-align: right; }
 
 /* ---- 좁은 화면(폰) ---- */
 @media (max-width: 640px) {
@@ -179,7 +179,7 @@ td.bad { color: var(--red); }
 .level .chip.sm { border-radius: 7px; }
 /* 등급별 거래소 재고(개수) */
 .stk3 { display: inline-flex; gap: 8px; }
-.stk3 .s { display: flex; flex-direction: column; align-items: flex-end; min-width: 40px; line-height: 1.25; }
+.stk3 .s { display: flex; flex-direction: column; align-items: flex-end; width: 54px; line-height: 1.25; }
 .stk3 .s i { font-style: normal; font-size: 10px; color: var(--mute); }
 .stk3 .s b { font-size: 12px; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 .stk3 .s.best i { color: var(--gold); }
@@ -188,7 +188,7 @@ td.best { color: var(--gold); font-weight: 600; }
 .side .chips { grid-template-columns: repeat(2, 1fr); max-height: none; padding-right: 0; }
 .side .chips .chip { white-space: normal; line-height: 1.25; padding: 7px 4px; font-size: 12px; }
 @media (max-width: 899px) { .side .chips { grid-template-columns: repeat(3, 1fr); max-height: 240px; padding-right: 4px; } }
-@media (max-width: 520px) { .side .chips { grid-template-columns: repeat(2, 1fr); } .stk3 { gap: 6px; } .stk3 .s { min-width: 44px; } .toprow { grid-template-columns: 22px 1fr auto; } .toprow .stk3 { grid-column: 2 / 4; justify-content: flex-start; } .toprow .stk3 .s { align-items: flex-start; } }
+@media (max-width: 520px) { .side .chips { grid-template-columns: repeat(2, 1fr); } .stk3 { gap: 4px; } .stk3 .s { width: 48px; } .toprow { grid-template-columns: 22px 1fr auto; } .toprow .stk3 { grid-column: 2 / 4; justify-content: flex-start; } .toprow .stk3 .s { align-items: flex-start; } }
 
 .updbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; padding: 9px 14px; border-radius: 10px; background: rgba(212,190,134,.12); border: 1px solid rgba(212,190,134,.35); font-size: 13px; }
 .updbar > span { flex: 1; min-width: 180px; } .updbar .bad { color: var(--red); }

@@ -61,11 +61,17 @@ FIRST_BOXES = {
 }
 
 
-def crate_tier(cat, name):
-    """작물·버섯 상자는 가공이 없어 상자 이름이 곧 등급: 일반 / 고급 / 최상급(특상품). 그 외 카테고리는 None."""
-    if cat not in ("작물류", "버섯류"):
-        return None
-    return "최상급" if name.startswith("특상품") else "고급" if name.startswith("고급 ") else "일반"
+TIER_LABEL = {"일반": "일반", "고급": "고급", "최상급": "특상품"}
+
+
+def crate_tier(cat, name, box=None):
+    """가공 없이 같은 등급 재료 10개로 만드는 상자의 등급: 일반 / 고급 / 최상급(특상품). 가공 경로가 있는 상자는 None.
+    작물·버섯은 상자 이름이 곧 등급, 광석·목재는 가공(alt)이 없는 상자(원석/원목 10개)만 일반."""
+    if cat in ("작물류", "버섯류"):
+        return "최상급" if name.startswith("특상품") else "고급" if name.startswith("고급 ") else "일반"
+    if box is not None and not any(m.get("alt") for m in box.get("materials", [])):
+        return "일반"
+    return None
 
 
 def ordered_boxes(db, cat):
@@ -258,12 +264,12 @@ def box_ids(box):
     return ids
 
 
-def evaluate_box(box, prices, revenue):
+def evaluate_box(box, prices, revenue, final_label="최종품"):
     """prices: {item_id: price}. 반환: 경로 리스트(최종품 구매 / 고급 가공 / 일반 가공)"""
     bsp_p = prices.get(BSP_ID, 0)
     bsp_amt = box.get("bsp", 1)
     mats = box.get("materials", [])
-    plans = [("최종품 구매", None)]
+    plans = [(f"{final_label} 구매", None)]
     for label, tier in (("고급 가공", "고급"), ("일반 가공", "일반")):
         if any(a.get("tier") == tier for m in mats for a in m.get("alt", [])):
             plans.append((label, tier))

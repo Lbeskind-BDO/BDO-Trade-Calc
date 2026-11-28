@@ -217,3 +217,16 @@ def test_crate_tiers_for_crops_and_mushrooms(client):
     assert r1["rt"] == "고급" and r1["route"] == "고급" and r1["stk"]["고급"] is not None and r1["stk"]["일반"] is None and r1["stk"]["최상급"] is None
     r2 = next(x for x in rows if x["box"] == "특상품 당근 상자")
     assert r2["rt"] == "최상급" and r2["route"] == "특상품"
+
+
+def test_plain_ore_and_wood_boxes_are_normal_tier(client):
+    """가공(alt)이 없는 원석/원목 상자는 '최종품'이 아니라 일반 등급 재료 10개 → 일반 칸·'일반' 표기."""
+    c, _ = client
+    rows = c.post("/api/rank", json={**SEL, "skip_short": False}).json()["rows"]
+    for n in ("구리 광석 상자", "철 광석 상자", "소나무 원목 상자", "자작나무 원목 상자"):
+        r = next(x for x in rows if x["box"] == n)
+        assert r["rt"] == "일반" and r["route"] == "일반" and r["stk"]["일반"] is not None and r["stk"]["최상급"] is None, n
+        calc = c.post("/api/calc", json={**SEL, "cat": "광석류" if "광석" in n else "목재류", "box": n}).json()
+        assert calc["routes"][0]["label"] == "일반 구매"
+    r = next(x for x in rows if x["box"] == "진은 주괴 상자")
+    assert r["route"] != "일반 " and r["stk"]["일반"] is not None and r["stk"]["최상급"] is not None   # 가공 경로 있는 상자는 3등급 모두

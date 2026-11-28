@@ -31,10 +31,14 @@ export function boxIds(box) {
   return ids
 }
 
-// 작물·버섯 상자는 가공이 없어 상자 이름이 곧 등급
-export function crateTier(cat, name) {
-  if (cat !== '작물류' && cat !== '버섯류') return null
-  return name.startsWith('특상품') ? '최상급' : name.startsWith('고급 ') ? '고급' : '일반'
+export const TIER_LABEL = { 일반: '일반', 고급: '고급', 최상급: '특상품' }
+
+// 가공 없이 같은 등급 재료 10개로 만드는 상자의 등급(가공 경로가 있으면 null).
+// 작물·버섯은 상자 이름이 곧 등급, 광석·목재는 가공(alt)이 없는 상자(원석/원목 10개)만 일반.
+export function crateTier(cat, name, box) {
+  if (cat === '작물류' || cat === '버섯류') return name.startsWith('특상품') ? '최상급' : name.startsWith('고급 ') ? '고급' : '일반'
+  if (box && !(box.materials || []).some((m) => (m.alt || []).length)) return '일반'
+  return null
 }
 
 export function orderedBoxes(db, cat) {
@@ -58,11 +62,11 @@ export function orderedBoxes(db, cat) {
 
 const round1 = (x) => Math.round(x * 10) / 10
 
-export function evaluateBox(box, prices, revenue) {
+export function evaluateBox(box, prices, revenue, finalLabel = '최종품') {
   const bspP = prices[BSP_ID] || 0
   const bspAmt = box.bsp ?? 1
   const mats = box.materials || []
-  const plans = [['최종품 구매', null]]
+  const plans = [[`${finalLabel} 구매`, null]]
   for (const [label, tier] of [['고급 가공', '고급'], ['일반 가공', '일반']]) {
     if (mats.some((m) => (m.alt || []).some((a) => a.tier === tier))) plans.push([label, tier])
   }
@@ -121,9 +125,9 @@ export function rankRows(db, cat, prices, stocks, lvl, dist, count = 10, skip = 
   for (const n of orderedBoxes(db, cat)) {
     const b = db[cat][n]
     if ((b.basePrice || 0) <= 0) continue
-    const routes = applyStock(evaluateBox(b, prices, revenueOf(b, lvl, dist)), stocks, count)
-    const stk = { 일반: null, 고급: null, 최상급: null }
-    const ct = crateTier(cat, n)
+    const ct = crateTier(cat, n, b)
+    const routes = applyStock(evaluateBox(b, prices, revenueOf(b, lvl, dist), TIER_LABEL[ct] || '최종품'), stocks, count)
+    const stk = { 일반: null, 고급: null, 최상급: null}
     const tk = (t) => t || ct || '최상급'
     for (const r of routes) stk[tk(r.tier)] = { n: r.limitStock, short: r.short.length > 0 }
     const okr = routes.filter((r) => r.ok)
@@ -131,7 +135,7 @@ export function rankRows(db, cat, prices, stocks, lvl, dist, count = 10, skip = 
     const pool = skip && avail.length ? avail : okr
     if (pool.length) {
       const r = pool.reduce((a, c) => (c.profit > a.profit ? c : a))
-      rows.push({ box: n, route: ct && !r.tier ? { 일반: '일반', 고급: '고급', 최상급: '특상품' }[ct] : r.label.split(' ')[0], cost: r.cost, profit: r.profit, rate: r.rate, ok: true, short: r.short, stk, rt: tk(r.tier), out: !!(skip && !avail.length), cat })
+      rows.push({ box: n, route: r.label.split(' ')[0], cost: r.cost, profit: r.profit, rate: r.rate, ok: true, short: r.short, stk, rt: tk(r.tier), out: !!(skip && !avail.length), cat })
     } else rows.push({ box: n, route: null, cost: null, profit: null, rate: null, ok: false, short: [], stk, rt: null, out: false, cat })
   }
   return rows.sort((a, b) => ((b.ok && !b.out) - (a.ok && !a.out)) || ((b.profit || 0) - (a.profit || 0)))
