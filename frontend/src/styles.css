@@ -168,7 +168,7 @@ footer i { font-style: normal; color: #6f6654; }
 .cnt { width: 76px; }
 .chk { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); font-size: 12px; cursor: pointer; white-space: nowrap; }
 .chk input { min-height: 0; accent-color: var(--gold); }
-.tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 10px; background: rgba(224,96,90,.16); color: var(--red); font-size: 11px; font-weight: 600; }
+.tag { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 10px; background: rgba(224,96,90,.16); color: var(--red); font-size: 11px; font-weight: 600; }
 .warnline { font-style: normal; color: var(--red); }
 
 td.bad { color: var(--red); }

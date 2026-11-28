@@ -347,7 +347,7 @@ export default function App() {
                     <td>{i + 1}</td><td>{r.box}</td><td>{r.cat}</td><td>{r.route || '-'}</td>
                     {TIERS.map((t) => <td key={t} className={'r' + (r.stk?.[t]?.short ? ' bad' : '') + (r.rt === t ? ' best' : '')}>{r.stk?.[t] == null ? '-' : r.stk[t].n == null ? '?' : fmt(r.stk[t].n)}</td>)}
                     <td className="r">{fmt(r.cost)}</td>
-                    <td className="r">{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}{r.out && <span className="tag">재고 부족</span>}{!r.out && r.short?.length > 0 && <span className="tag" title={r.short.join(', ')}>⚠ 재고</span>}</td>
+                    <td className="r">{r.out && <span className="tag">재고 부족</span>}{!r.out && r.short?.length > 0 && <span className="tag" title={r.short.join(', ')}>⚠ 재고</span>}{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}</td>
                     <td className="r">{r.rate != null ? `${r.rate}%` : '-'}</td>
                   </tr>
                 ))}
