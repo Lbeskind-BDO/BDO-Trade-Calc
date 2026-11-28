@@ -95,7 +95,7 @@ async function admin(req, env, url) {
     const b = await req.json().catch(() => ({}))
     const label = String(b.label || '').trim().slice(0, 40)
     if (!label) return json({ error: 'label required' }, 400)
-    const max = Math.min(Math.max(parseInt(b.max_devices) || 2, 1), 10)
+    const max = Math.min(Math.max(parseInt(b.max_devices) || 2, 1), 1000)
     const token = rand(24)
     const r = await env.DB.prepare('INSERT INTO invites(token,label,max_devices,created_at) VALUES(?1,?2,?3,?4)').bind(token, label, max, now()).run()
     return json({ id: r.meta.last_row_id, token, link: `${url.origin}/i/${token}` })
@@ -104,7 +104,7 @@ async function admin(req, env, url) {
   if (m && req.method === 'PATCH') {
     const b = await req.json().catch(() => ({}))
     if ('revoked' in b) await env.DB.prepare('UPDATE invites SET revoked=?2 WHERE id=?1').bind(Number(m[1]), b.revoked ? 1 : 0).run()
-    if ('max_devices' in b) await env.DB.prepare('UPDATE invites SET max_devices=?2 WHERE id=?1').bind(Number(m[1]), Math.min(Math.max(parseInt(b.max_devices) || 2, 1), 10)).run()
+    if ('max_devices' in b) await env.DB.prepare('UPDATE invites SET max_devices=?2 WHERE id=?1').bind(Number(m[1]), Math.min(Math.max(parseInt(b.max_devices) || 2, 1), 1000)).run()
     sessCache.clear()
     return json({ ok: true })
   }
@@ -126,7 +126,9 @@ const ADMIN_PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" c
 input,button{background:#3e3831;color:#d9d2c2;border:1px solid #5c4f3c;border-radius:4px;padding:7px 10px;font:inherit}button{cursor:pointer}button.p{background:#5c4f3c;color:#bba46d;font-weight:700}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.card{background:#2a2622;border-radius:6px;padding:10px;margin:8px 0}.mut{color:#9d9484;font-size:12px}.rev{opacity:.5}code{word-break:break-all;font-size:12px}</style>
 <h2>초대 관리</h2><div class="row"><input id="k" type="password" placeholder="관리자 키" style="flex:1"><button class="p" onclick="save()">확인</button></div>
-<div class="row"><input id="lb" placeholder="이름(받는 사람)" style="flex:1"><input id="mx" type="number" min="1" max="10" value="2" style="width:70px" title="최대 기기 수"><button class="p" onclick="mk()">초대 링크 만들기</button></div>
+<div id="sum" class="card"></div>
+<div class="row"><button class="p" onclick="grp()" style="flex:1">+ 다음 100명용 초대 링크 만들기</button></div>
+<details><summary class="mut">개별 링크 만들기</summary><div class="row"><input id="lb" placeholder="이름(받는 사람)" style="flex:1"><input id="mx" type="number" min="1" max="1000" value="2" style="width:70px" title="최대 기기 수"><button class="p" onclick="mk()">만들기</button></div></details>
 <div id="out" class="mut"></div><div id="list"></div>
 <script>
 const $=id=>document.getElementById(id);$('k').value=localStorage.getItem('adm')||'';
@@ -134,12 +136,19 @@ const H=()=>({'X-Admin-Key':$('k').value,'Content-Type':'application/json'});
 const f=async(u,o={})=>{const r=await fetch(u,{...o,headers:H()});if(!r.ok)throw new Error(r.status===401?'관리자 키가 올바르지 않습니다':r.status);return r.json()};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function save(){localStorage.setItem('adm',$('k').value);load()}
-async function load(){try{const L=await f('/api/admin/invites');$('out').textContent='';$('list').innerHTML=L.map(i=>'<div class="card'+(i.revoked?' rev':'')+'"><b>'+esc(i.label)+'</b> <span class="mut">기기 '+i.devices+'/'+i.max_devices+(i.revoked?' · 폐기됨':'')+'</span><div><code>'+location.origin+'/i/'+i.token+'</code></div><div class="row"><button onclick="cp(\\''+i.token+'\\')">링크 복사</button><button onclick="rv('+i.id+','+(i.revoked?0:1)+')">'+(i.revoked?'폐기 취소':'폐기')+'</button><button onclick="rs('+i.id+')">기기 초기화</button></div></div>').join('')}catch(e){$('out').textContent=e.message}}
+const G=i=>i.max_devices>=100;
+function summ(L){const g=L.filter(G).sort((a,b)=>a.id-b.id),a=g.filter(i=>!i.revoked),cur=a.find(i=>i.devices<i.max_devices),used=a.reduce((s,i)=>s+i.devices,0),cap=a.reduce((s,i)=>s+i.max_devices,0);
+let h='<b>100명 코드 현황</b><div>전체 사용 '+used+' / '+cap+' 자리 · 남은 자리 <b>'+(cap-used)+'</b></div>';
+if(cur){const left=cur.max_devices-cur.devices;h+='<div>지금 배포 중: <b>'+esc(cur.label)+'</b> '+cur.devices+'/'+cur.max_devices+' (남은 '+left+')</div><div><code>'+location.origin+'/i/'+cur.token+'</code></div><div class="row"><button onclick="cp(\\\''+cur.token+'\\\')">이 링크 복사</button></div>'+(left<=10?'<div style="color:#e0b060">자리가 거의 찼습니다. 위의 “다음 100명용” 버튼으로 새 링크를 만들어 주세요.</div>':'')}
+else h+='<div style="color:#e0b060">배포 중인 100명 코드가 없습니다. 위 버튼으로 만들어 주세요.</div>';
+$('sum').innerHTML=h}
+async function grp(){try{const L=await f('/api/admin/invites');const n=L.filter(G).length+1;const r=await f('/api/admin/invites',{method:'POST',body:JSON.stringify({label:'그룹 '+n+' (100명)',max_devices:100})});$('out').innerHTML='새 링크: <code>'+esc(r.link)+'</code>';load()}catch(e){$('out').textContent=e.message}}
+async function load(){try{const L=await f('/api/admin/invites');$('out').textContent='';summ(L);L.sort((a,b)=>(G(b)-G(a))||b.id-a.id);$('list').innerHTML=L.map(i=>'<div class="card'+(i.revoked?' rev':'')+'"><b>'+esc(i.label)+'</b> <span class="mut">기기 '+i.devices+'/'+i.max_devices+(i.revoked?' · 폐기됨':'')+'</span><div><code>'+location.origin+'/i/'+i.token+'</code></div><div class="row"><button onclick="cp(\\''+i.token+'\\')">링크 복사</button><button onclick="rv('+i.id+','+(i.revoked?0:1)+')">'+(i.revoked?'폐기 취소':'폐기')+'</button><button onclick="rs('+i.id+')">기기 초기화</button></div></div>').join('')}catch(e){$('out').textContent=e.message}}
 async function mk(){try{const r=await f('/api/admin/invites',{method:'POST',body:JSON.stringify({label:$('lb').value,max_devices:$('mx').value})});$('out').innerHTML='새 링크: <code>'+esc(r.link)+'</code>';$('lb').value='';load()}catch(e){$('out').textContent=e.message}}
 const cp=t=>navigator.clipboard.writeText(location.origin+'/i/'+t).then(()=>$('out').textContent='복사했습니다');
 const rv=async(id,v)=>{await f('/api/admin/invites/'+id,{method:'PATCH',body:JSON.stringify({revoked:v})});load()};
 const rs=async id=>{if(confirm('이 링크에 등록된 기기를 모두 해제할까요?')){await f('/api/admin/invites/'+id+'/devices',{method:'DELETE'});load()}};
-if($('k').value)load();
+if($('k').value){load();setInterval(load,15000)}
 </script>`
 
 // ---- 소유자(관리자) 모드: 흑정령의 도서관과 같은 비밀번호(SHA-256 해시 비교). 상자 수정값은 모든 사용자에게 공유되고, 편집은 소유자만.

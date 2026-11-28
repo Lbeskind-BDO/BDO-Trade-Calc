@@ -119,4 +119,12 @@ assert.equal((await fetch(BASE + '/admin')).status, 200); ok('관리 페이지 �
   assert.equal((await post('/api/device/check', { token: tok1, hw: hw1 })).status, 403); ok('PC앱: 기기 초기화 시 잠김')
 }
 
+{ // 100명용 그룹 코드: 상한 100 저장 + 관리 페이지 제공
+  const g = await (await adm('/api/admin/invites', 'POST', { label: '그룹테스트', max_devices: 100 })).json()
+  const row = (await (await adm('/api/admin/invites')).json()).find((i) => i.id === g.id)
+  assert.equal(row.max_devices, 100); ok('100명용 초대 코드 생성(상한 100)')
+  await adm(`/api/admin/invites/${g.id}`, 'PATCH', { revoked: true })
+  r = await fetch(BASE + '/admin'); assert.equal(r.status, 200); assert.match(await r.text(), /다음 100명용/); ok('관리 페이지에 100명 현황/생성 버튼')
+}
+
 console.log('ALL PASS')
