@@ -65,19 +65,20 @@ with sync_playwright() as p:
     pg.get_by_test_id("sort-box").click(); names = col(2); assert names == sorted(names, reverse=True); ok("정렬: 상자 역순(헤더 재클릭)")
     pg.get_by_test_id("sort-cat").click(); cats = col(3); order = ["광석류", "목재류", "작물류", "버섯류"]
     idx = [order.index(c) for c in cats]; assert idx == sorted(idx); ok("정렬: 분류 광석→목재→작물→버섯")
-    pg.get_by_test_id("sort-cat").locator("i").nth(1).click(); idx = [order.index(c) for c in col(3)]; assert idx == sorted(idx, reverse=True); ok("정렬: ▼ 직접 클릭 = 역순")
+    pg.get_by_test_id("sort-cat").click(); idx = [order.index(c) for c in col(3)]; assert idx == sorted(idx, reverse=True); assert "▼" in pg.get_by_test_id("sort-cat").inner_text(); ok("정렬: 한 번 더 누르면 ▼ 역순")
     pg.get_by_test_id("sort-route").click(); rank_ = {"특상품": 0, "최종품": 0, "고급": 1, "일반": 2, "-": 3}
     rr = [rank_[t] for t in col(4)]; assert rr == sorted(rr) and rr[0] == 0; ok("정렬: 최적 경로 특상품→고급→일반→-")
     for key, n in (("sort-stk일반", 5), ("sort-stk고급", 6), ("sort-stk최상급", 7), ("sort-cost", 8), ("sort-profit", 9), ("sort-rate", 10)):
-        pg.get_by_test_id(key).locator("i").nth(0).click()
+        pg.get_by_test_id(key).click()
+        if pg.get_by_test_id(key).inner_text().find("▲") < 0: pg.get_by_test_id(key).click()
         vals = [v for v in map(num, col(n)) if v is not None]; assert vals == sorted(vals), (key, vals[:6])
-        pg.get_by_test_id(key).locator("i").nth(1).click()
+        pg.get_by_test_id(key).click(); assert "▼" in pg.get_by_test_id(key).inner_text()
         raw = list(map(num, col(n))); vals = [v for v in raw if v is not None]
         assert vals == sorted(vals, reverse=True), (key, vals[:6])
         assert all(v is None for v in raw[len(vals):]), key          # 값 없는 행('-')은 항상 맨 아래
     ok("정렬: 재고·원가·순수익·수익률 숫자순(오름/내림), 값 없는 행은 아래")
-    pg.get_by_test_id("sort-no").locator("i").nth(1).click(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums, reverse=True); ok("정렬: # 역순")
-    pg.get_by_test_id("sort-no").locator("i").nth(0).click(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums); ok("정렬: # 순위순(기본)")
+    pg.get_by_test_id("sort-no").click(); pg.get_by_test_id("sort-no").click(); assert "▼" in pg.get_by_test_id("sort-no").inner_text(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums, reverse=True); ok("정렬: # 역순")
+    pg.get_by_test_id("sort-no").click(); assert "▲" in pg.get_by_test_id("sort-no").inner_text(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums); ok("정렬: # 순위순(기본)")
     pg.screenshot(path="/tmp/shot_rank.png")
     pg.get_by_test_id("rank-table").locator("tbody tr").first.click()
     expect(pg.get_by_test_id("calc-panel")).to_be_visible(); ok("순위 행 클릭 → 계산 탭 이동")

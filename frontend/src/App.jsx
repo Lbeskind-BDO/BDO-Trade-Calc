@@ -367,10 +367,7 @@ export default function App() {
               <thead><tr>{RANK_COLS.map((c) => (
                 <th key={c.k} className={'sortable' + (c.r ? ' r' : '')} onClick={() => setRsort((p) => ({ k: c.k, d: p.k === c.k && p.d === 'asc' ? 'desc' : 'asc' }))} data-testid={'sort-' + c.k}>
                   {c.label}
-                  <span className="sortarrows">
-                    <i className={rsort.k === c.k && rsort.d === 'asc' ? 'on' : ''} title="오름차순" onClick={(e) => { e.stopPropagation(); setRsort({ k: c.k, d: 'asc' }) }}>▲</i>
-                    <i className={rsort.k === c.k && rsort.d === 'desc' ? 'on' : ''} title="내림차순" onClick={(e) => { e.stopPropagation(); setRsort({ k: c.k, d: 'desc' }) }}>▼</i>
-                  </span>
+                  {rsort.k === c.k && <span className="sortarrow">{rsort.d === 'asc' ? '▲' : '▼'}</span>}
                 </th>))}</tr></thead>
               <tbody>
                 {sortRank(rank || [], rsort).map(({ r, i }) => (
