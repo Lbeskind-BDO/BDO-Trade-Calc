@@ -230,3 +230,11 @@ def test_plain_ore_and_wood_boxes_are_normal_tier(client):
         assert calc["routes"][0]["label"] == "일반 구매"
     r = next(x for x in rows if x["box"] == "진은 주괴 상자")
     assert r["route"] != "일반 " and r["stk"]["일반"] is not None and r["stk"]["최상급"] is not None   # 가공 경로 있는 상자는 3등급 모두
+
+
+def test_static_no_cache(tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.main import create_app
+    d = tmp_path / "dist"; d.mkdir(); (d / "index.html").write_text("<html></html>")
+    c = TestClient(create_app(data_dir=tmp_path / "data", frontend_dist=d))
+    assert c.get("/").headers["cache-control"] == "no-cache"

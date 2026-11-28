@@ -284,7 +284,12 @@ def create_app(data_dir=None, provider=None, frontend_dist=None, token=None, exi
 
     dist_dir = Path(frontend_dist or ROOT / "frontend" / "dist")
     if dist_dir.exists():
-        app.mount("/", StaticFiles(directory=dist_dir, html=True), name="web")
+        class _NoCacheStatic(StaticFiles):          # 앱 내부 브라우저가 옛 화면을 캐시로 보여주지 않게
+            async def get_response(self, path, scope):
+                r = await super().get_response(path, scope)
+                r.headers["Cache-Control"] = "no-cache"
+                return r
+        app.mount("/", _NoCacheStatic(directory=dist_dir, html=True), name="web")
     return app
 
 
