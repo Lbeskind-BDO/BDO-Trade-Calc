@@ -53,6 +53,8 @@ class Api:
         else:
             self._window.maximize()
         self._maximized = not self._maximized
+        if self._on_close:
+            self._on_close()                                   # 최대화 상태도 바로 저장
         return self._maximized
 
     def is_maximized(self):
@@ -152,6 +154,15 @@ def main():
                                    js_api=api)
     api._window = window
 
+    _timer = [None]
+
+    def schedule_save():                   # 이동/크기 조절이 멈추면 0.6초 뒤 바로 저장 → 업데이트·강제 종료로 꺼져도 마지막 위치 유지
+        if _timer[0]:
+            _timer[0].cancel()
+        _timer[0] = threading.Timer(0.6, lambda: save_prefs())
+        _timer[0].daemon = True
+        _timer[0].start()
+
     def remember(*_):
         if not api._maximized:
             try:
@@ -159,6 +170,7 @@ def main():
                 api._geo = {"w": round(window.width / sc), "h": round(window.height / sc), "x": window.x, "y": window.y}
             except Exception:
                 pass
+            schedule_save()
 
     def save_prefs(*_):                    # 종료 중에는 창 속성을 읽지 않음(UI 스레드 교착 방지) — 이동/크기 이벤트로 갱신된 값만 저장
         try:

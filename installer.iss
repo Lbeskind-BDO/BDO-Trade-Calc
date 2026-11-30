@@ -1,6 +1,6 @@
 #define AppName "BDO 가공무역 수익 계산기"
 #ifndef AppVer
-  #define AppVer "1.1.7"
+  #define AppVer "1.1.8"
 #endif
 
 [Setup]
