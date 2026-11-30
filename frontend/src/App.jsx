@@ -33,6 +33,31 @@ function sortRank(rows, { k, d }) {
 const pfmt = (v) => `${Number(v).toLocaleString('ko-KR')}%`   // 수익률도 천 단위 쉼표
 const UNK_TIP = '거래소 재고 수량을 알 수 없습니다 (재고 정보가 없는 재료라서 부족으로 판단하지 않습니다)'
 const NONE_TIP = '이 등급으로 만드는 경로가 없는 상자입니다'
+// 전체 순위 한 칸 — 폰에서는 재고 열을 숨기고 순수익을 앞에 둔다(분류·경로는 상자 이름 아래 작은 글씨)
+const PHONE_COLS = ['no', 'box', 'profit', 'rate', 'cost']
+function rankCell(k, r, i, phone) {
+  const stkCell = (t) => (
+    <td key={k} className={'r' + (r.stk?.[t]?.short ? ' bad' : '') + (r.rt === t ? ' best' : '')} title={r.stk?.[t] == null ? NONE_TIP : r.stk[t].n == null ? UNK_TIP : `${t} 재고 ${fmt(r.stk[t].n)}개`}>{r.stk?.[t] == null ? '-' : r.stk[t].n == null ? '?' : kfmt(r.stk[t].n)}</td>)
+  if (k === 'no') return <td key={k}>{i + 1}</td>
+  if (k === 'box') return <td key={k}>{r.box}{phone && <small className="sub">{r.cat} · {r.route || '-'}</small>}</td>
+  if (k === 'cat') return <td key={k}>{r.cat}</td>
+  if (k === 'route') return <td key={k}>{r.route || '-'}</td>
+  if (k.startsWith('stk')) return stkCell(k.slice(3))
+  if (k === 'cost') return <td key={k} className="r">{fmt(r.cost)}</td>
+  if (k === 'profit') return <td key={k} className="r">{r.out && <span className="tag">재고 부족</span>}{!r.out && r.short?.length > 0 && <span className="tag" title={r.short.join(', ')}>⚠ 재고</span>}{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}</td>
+  return <td key={k} className="r">{r.rate != null ? pfmt(r.rate) : '-'}</td>
+}
+// 폰(좁은 화면) 여부 — 순위 표를 폰용 구성으로 바꾸고, 상자를 고르면 결과 쪽으로 이동
+function usePhone() {
+  const q = '(max-width: 640px)'
+  const [m, setM] = useState(() => typeof matchMedia === 'function' && matchMedia(q).matches)
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const mq = matchMedia(q), f = () => setM(mq.matches)
+    mq.addEventListener('change', f); return () => mq.removeEventListener('change', f)
+  }, [])
+  return m
+}
 const kfmt = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString('ko-KR'))
 // 거래소 재고(개수)를 일반/고급/최상급으로 나눠 표시 — 병목 재료 기준, 부족한 등급은 빨강, 추천 경로 등급은 강조
 function Stk({ stk, rt }) {
@@ -126,6 +151,8 @@ export default function App() {
   const [rsort, setRsort] = useState({ k: 'no', d: 'asc' })
   const [route, setRoute] = useState(0)
   const [status, setStatus] = useState('')
+  const [note, setNote] = useState(null)                 // 시세 접속 실패/오래된 시세 안내 {kind:'err'|'warn', text}
+  const phone = usePhone()
   const [tick, setTick] = useState(0)
   const [editing, setEditing] = useState(false)
   const [owner, setOwner] = useState(false)
@@ -189,16 +216,16 @@ export default function App() {
       try {
         if (tab === 'calc') {
           const r = await post('/api/calc', body, ctrl.signal)
-          setCalc(r); setRoute(r.best); setStatus(`✔ 시세 갱신 ${r.at} (캐시 60초)`)
+          setCalc(r); setRoute(r.best); setNote(r.warn ? { kind: 'warn', text: r.warn } : null); setStatus(r.warn ? '⚠️ 오래된 시세' : `✔ 시세 갱신 ${r.at} (캐시 60초)`)
         } else if (tab === 'top') {
           const r = await post('/api/top', body, ctrl.signal)
-          setTop(r); setStatus(`✔ 전체 시세 갱신 ${r.at} (캐시 60초)`)
+          setTop(r); setNote(r.warn ? { kind: 'warn', text: r.warn } : null); setStatus(r.warn ? '⚠️ 오래된 시세' : `✔ 전체 시세 갱신 ${r.at} (캐시 60초)`)
         } else {
           const r = await post('/api/rank', body, ctrl.signal)
-          setRank(r.rows); setStatus(`✔ 시세 갱신 ${r.at} (캐시 60초)`)
+          setRank(r.rows); setNote(r.warn ? { kind: 'warn', text: r.warn } : null); setStatus(r.warn ? '⚠️ 오래된 시세' : `✔ 시세 갱신 ${r.at} (캐시 60초)`)
         }
       } catch (e) {
-        if (e.name !== 'AbortError') setStatus('⚠️ ' + e.message)
+        if (e.name !== 'AbortError') { setStatus('⚠️ ' + e.message); setNote({ kind: 'err', text: e.message }) }
       }
     }, 250)
     return () => { clearTimeout(t); ctrl.abort() }
@@ -243,7 +270,7 @@ export default function App() {
         <h3>무역품 상자</h3>
         <div className="chips scroll" data-testid="chips">
           {meta.boxes[sel.cat].map((b) => (
-            <button key={b} className={'chip' + (b === sel.box ? ' on' : '')} onClick={() => set({ box: b })}>{b}</button>
+            <button key={b} className={'chip' + (b === sel.box ? ' on' : '')} onClick={() => { set({ box: b }); if (phone) setTimeout(() => document.querySelector('.tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80) }}>{b}</button>
           ))}
         </div>
       </section>
@@ -283,8 +310,10 @@ export default function App() {
                  onFocus={() => { cntFocus.current = true }} onBlur={() => { cntFocus.current = false; setCntText(Number(sel.count).toLocaleString('ko-KR')) }} />개</label>
           <label className="chk"><input type="checkbox" checked={sel.skipShort} onChange={(e) => set({ skipShort: e.target.checked })} data-testid="skip-short" /> 재고 부족 제외</label>
         </span>
-        <button className="tabrefresh" onClick={() => { forceRef.current = true; setTick((t) => t + 1) }} data-testid="refresh" title="거래소 시세·재고를 지금 다시 불러옵니다">🔄 시세 새로고침</button>
+        <button className="tabrefresh" onClick={() => { forceRef.current = true; setTick((t) => t + 1) }} data-testid="refresh" title="거래소 시세·재고를 지금 다시 불러옵니다">🔄 <span className="lg">시세 </span>새로고침</button>
       </div>
+
+      {note && <p className={'notebar ' + note.kind} role="alert" data-testid="price-note">{note.kind === 'err' ? '⚠️ ' : 'ℹ️ '}{note.text}{note.kind === 'err' && <button onClick={() => { forceRef.current = true; setTick((t) => t + 1) }}>다시 시도</button>}</p>}
 
       {tab === 'calc' && (
         <div className="panel" data-testid="calc-panel">
@@ -371,7 +400,7 @@ export default function App() {
           <p className="hint">선택한 출발/도착 마을·레벨 기준, 모든 카테고리 상자의 최적 경로 순수익 순위 · 재고 = 등급별 거래소 재고 개수(병목 재료 기준, 빨강 = 부족) (행 클릭 = 해당 상자 계산)</p>
           <div className="scroll rank-scroll">
             <table data-testid="rank-table">
-              <thead><tr>{RANK_COLS.map((c) => (
+              <thead><tr>{(phone ? PHONE_COLS.map((k) => RANK_COLS.find((c) => c.k === k)) : RANK_COLS).map((c) => (
                 <th key={c.k} className={'sortable' + (c.r ? ' r' : '')} onClick={() => setRsort((p) => ({ k: c.k, d: p.k === c.k && p.d === 'asc' ? 'desc' : 'asc' }))} data-testid={'sort-' + c.k} title="클릭할 때마다 오름차순(▲) ↔ 내림차순(▼)으로 정렬합니다">
                   {c.label}
                   {rsort.k === c.k && <span className="sortarrow">{rsort.d === 'asc' ? '▲' : '▼'}</span>}
@@ -380,11 +409,7 @@ export default function App() {
                 {sortRank(rank || [], rsort).map(({ r, i }) => (
                   <tr key={r.box} className={!r.ok || r.out ? 'warn' : r.profit >= 0 ? 'good' : 'bad'}
                       onClick={() => { set({ cat: r.cat, box: r.box }); setTab('calc') }}>
-                    <td>{i + 1}</td><td>{r.box}</td><td>{r.cat}</td><td>{r.route || '-'}</td>
-                    {TIERS.map((t) => <td key={t} className={'r' + (r.stk?.[t]?.short ? ' bad' : '') + (r.rt === t ? ' best' : '')} title={r.stk?.[t] == null ? NONE_TIP : r.stk[t].n == null ? UNK_TIP : `${t} 재고 ${fmt(r.stk[t].n)}개`}>{r.stk?.[t] == null ? '-' : r.stk[t].n == null ? '?' : kfmt(r.stk[t].n)}</td>)}
-                    <td className="r">{fmt(r.cost)}</td>
-                    <td className="r">{r.out && <span className="tag">재고 부족</span>}{!r.out && r.short?.length > 0 && <span className="tag" title={r.short.join(', ')}>⚠ 재고</span>}{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}</td>
-                    <td className="r">{r.rate != null ? pfmt(r.rate) : '-'}</td>
+                    {(phone ? PHONE_COLS : RANK_COLS.map((c) => c.k)).map((k) => rankCell(k, r, i, phone))}
                   </tr>
                 ))}
               </tbody>

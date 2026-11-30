@@ -56,23 +56,26 @@ async function fetchChunk(ids, signal) {
       if (Object.keys(got.prices).length) return got
     } catch (e) { if (e.name === 'AbortError') throw e }
   }
-  return { prices: {}, stock: {} }
+  return { prices: {}, stock: {}, failed: true }       // v2·v1 모두 실패(접속 불가 등)
 }
 
 async function getPrices(idSet, force, signal) {
   const now = Date.now()
-  if (force) priceCache.clear()
-  const need = [...idSet].filter((i) => !(priceCache.get(i)?.t > now - TTL))
+  const need = [...idSet].filter((i) => force || !(priceCache.get(i)?.t > now - TTL))   // 새로고침해도 옛 시세는 남겨 둠(접속 실패 시 대체)
   const chunks = []
   for (let i = 0; i < need.length; i += CHUNK) chunks.push(need.slice(i, i + CHUNK))
   const results = await Promise.all(chunks.map((c) => fetchChunk(c, signal)))
+  const failed = results.some((g) => g.failed)
   const t = Date.now()
   results.forEach((got, k) => {
     for (const id of chunks[k]) if (id in got.prices) priceCache.set(id, { p: got.prices[id], s: got.stock[id], t })
   })
   const prices = {}, stocks = {}
+  const have = [...idSet].filter((id) => priceCache.has(id))
+  if (failed && !have.length) throw new Error('시세 서버(arsha.io)에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 "시세 새로고침"을 눌러 주세요.')
+  const warn = failed ? `시세 서버에 연결하지 못해 마지막으로 받은 시세(${new Date(Math.max(...have.map((id) => priceCache.get(id).t))).toTimeString().slice(0, 8)})를 사용 중입니다.` : ''
   for (const id of idSet) { prices[id] = priceCache.get(id)?.p || 0; const st = priceCache.get(id)?.s; if (st != null) stocks[id] = st }
-  return { prices, stocks }
+  return { prices, stocks, warn }
 }
 
 const clock = () => new Date().toTimeString().slice(0, 8)
@@ -135,24 +138,24 @@ export async function post(path, s, signal) {
   if (path === '/api/calc') {
     const box = getBox(s.cat, s.box)
     const rev = core.revenueOf(box, lvl, dist)
-    const { prices, stocks } = await getPrices(core.boxIds(box), s.force, signal)
+    const { prices, stocks, warn } = await getPrices(core.boxIds(box), s.force, signal)
     const routes = core.applyStock(core.evaluateBox(box, prices, rev, core.TIER_LABEL[core.crateTier(s.cat, s.box, box)] || '최종품'), stocks, s.count || 10)
-    return { revenue: rev, base_missing: (box.basePrice || 0) === 0, routes, best: core.bestIndex(routes), at: clock() }
+    return { revenue: rev, base_missing: (box.basePrice || 0) === 0, routes, best: core.bestIndex(routes), at: clock(), warn }
   }
   if (path === '/api/rank') {
-    const { prices, stocks } = await getPrices(core.allIds(db, META.categories), s.force, signal)
+    const { prices, stocks, warn } = await getPrices(core.allIds(db, META.categories), s.force, signal)
     const rows = META.categories.flatMap((c) => core.rankRows(db, c, prices, stocks, lvl, dist, s.count || 10, s.skip_short !== false))
     rows.sort((a, b) => ((b.ok && !b.out) - (a.ok && !a.out)) || ((b.profit || 0) - (a.profit || 0)))
-    return { rows, at: clock() }
+    return { rows, at: clock(), warn }
   }
   if (path === '/api/top') {
-    const { prices, stocks } = await getPrices(core.allIds(db, META.categories), s.force, signal)
+    const { prices, stocks, warn } = await getPrices(core.allIds(db, META.categories), s.force, signal)
     const cats = {}
     for (const c of META.categories) {
       const rows = core.rankRows(db, c, prices, stocks, lvl, dist, s.count || 10, s.skip_short !== false)
       cats[c] = { rows: rows.filter((r) => r.ok && !r.out).slice(0, 10), missing: rows.filter((r) => !r.ok).length, out: rows.filter((r) => r.out).length }
     }
-    return { cats, at: clock() }
+    return { cats, at: clock(), warn }
   }
   throw new Error('지원하지 않는 요청: ' + path)
 }
