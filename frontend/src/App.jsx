@@ -30,13 +30,16 @@ function sortRank(rows, { k, d }) {
   return list
 }
 // 재고 개수 표기: 1만 미만은 정확한 수, 그 이상은 '12.3만' 식으로 줄임(마우스를 올리면 정확한 수)
+const pfmt = (v) => `${Number(v).toLocaleString('ko-KR')}%`   // 수익률도 천 단위 쉼표
+const UNK_TIP = '거래소 재고 수량을 알 수 없습니다 (재고 정보가 없는 재료라서 부족으로 판단하지 않습니다)'
+const NONE_TIP = '이 등급으로 만드는 경로가 없는 상자입니다'
 const kfmt = (n) => (n >= 1e8 ? `${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString('ko-KR'))
 // 거래소 재고(개수)를 일반/고급/최상급으로 나눠 표시 — 병목 재료 기준, 부족한 등급은 빨강, 추천 경로 등급은 강조
 function Stk({ stk, rt }) {
   return (
     <span className="stk3" title="등급별 거래소 재고(개수, 병목 재료 기준) · 빨강 = 필요 수량 부족">
       {TIERS.map((t) => (
-        <span key={t} className={'s' + (stk?.[t]?.short ? ' bad' : '') + (rt === t ? ' best' : '')} title={stk?.[t]?.n == null ? '' : `${t} 재고 ${fmt(stk[t].n)}개`}>
+        <span key={t} className={'s' + (stk?.[t]?.short ? ' bad' : '') + (rt === t ? ' best' : '')} title={stk?.[t] == null ? NONE_TIP : stk[t].n == null ? UNK_TIP : `${t} 재고 ${fmt(stk[t].n)}개`}>
           <i>{t}</i><b>{stk?.[t] == null ? '-' : stk[t].n == null ? '?' : kfmt(stk[t].n)}</b>
         </span>
       ))}
@@ -115,6 +118,8 @@ export default function App() {
   const [lvOpen, setLvOpen] = useState(() => localStorage.getItem('bdo-lv-open') === '1')     // 잘 안 건드리는 설정이라 기본은 접힘
   const toggleLv = () => setLvOpen((v) => { localStorage.setItem('bdo-lv-open', v ? '0' : '1'); return !v })
   const [tab, setTab] = useState('top')
+  const cntFocus = useRef(false)
+  const [cntText, setCntText] = useState('')                 // 필요 상자 입력 칸(비우고 다시 입력 가능, 천 단위 쉼표)
   const [top, setTop] = useState(null)
   const [calc, setCalc] = useState(null)
   const [rank, setRank] = useState(null)
@@ -136,6 +141,7 @@ export default function App() {
     if (c.n >= 4) { c.n = 0; if (!owner) setUnlocking(true) }
   }, [owner])
 
+  useEffect(() => { if (sel && !cntFocus.current) setCntText(Number(sel.count).toLocaleString('ko-KR')) }, [sel?.count])
   useEffect(() => {                              // 관리자 상태 + 다른 기기(PC↔웹)의 수정 반영
     let stop = false
     const poll = () => api('/api/owner/status').then((r) => {
@@ -272,8 +278,9 @@ export default function App() {
         <button className={tab === 'top' ? 'on' : ''} onClick={() => setTab('top')} data-testid="tab-top">카테고리별 TOP 10</button>
         <button className={tab === 'rank' ? 'on' : ''} onClick={() => setTab('rank')} data-testid="tab-rank">전체 순위</button>
         <span className="tabopts" title="거래소 재고가 이 상자 수 분량에 못 미치면 재고 부족으로 표시합니다">
-          <label>필요 상자 <input type="number" min="1" max="9999" className="cnt" value={sel.count} data-testid="count"
-                 onChange={(e) => set({ count: Math.min(Math.max(parseInt(e.target.value) || 1, 1), 9999) })} />개</label>
+          <label>필요 상자 <input type="text" inputMode="numeric" className="cnt" value={cntText} data-testid="count"
+                 onChange={(e) => { const d = e.target.value.replace(/\D/g, ''); if (!d) { setCntText(''); return } const n = Math.min(Math.max(parseInt(d, 10), 1), 9999); setCntText(n.toLocaleString('ko-KR')); set({ count: n }) }}
+                 onFocus={() => { cntFocus.current = true }} onBlur={() => { cntFocus.current = false; setCntText(Number(sel.count).toLocaleString('ko-KR')) }} />개</label>
           <label className="chk"><input type="checkbox" checked={sel.skipShort} onChange={(e) => set({ skipShort: e.target.checked })} data-testid="skip-short" /> 재고 부족 제외</label>
         </span>
         <button className="tabrefresh" onClick={() => { forceRef.current = true; setTick((t) => t + 1) }} data-testid="refresh" title="거래소 시세·재고를 지금 다시 불러옵니다">🔄 시세 새로고침</button>
@@ -306,7 +313,7 @@ export default function App() {
                       <td>{i === calc.best && r.ok ? '★ ' : '   '}{r.label}</td>
                       <td className="r">{r.ok ? fmt(r.cost) : '-'}</td>
                       <td className="r">{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}</td>
-                      <td className="r">{r.ok && r.rate != null ? `${r.rate}%` : '-'}</td>
+                      <td className="r">{r.ok && r.rate != null ? pfmt(r.rate) : '-'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -345,7 +352,7 @@ export default function App() {
                       <li key={r.box} className={'toprow ' + (r.profit >= 0 ? 'good' : 'bad')}
                           onClick={() => { set({ cat: c, box: r.box }); setTab('calc') }}>
                         <span className="no">{i + 1}</span>
-                        <span className="nm">{r.box}<small>{r.route} · 원가 {fmt(r.cost)} · {r.rate}%</small></span>
+                        <span className="nm">{r.box}<small>{r.route} · 원가 {fmt(r.cost)} · {pfmt(r.rate)}</small></span>
                         <Stk stk={r.stk} rt={r.rt} />
                         <b className="pf">{fmt(r.profit)}</b>
                         {r.short?.length > 0 && <span className="warnrow">⚠ 재고 부족 : {r.short.join(', ')}</span>}
@@ -365,7 +372,7 @@ export default function App() {
           <div className="scroll rank-scroll">
             <table data-testid="rank-table">
               <thead><tr>{RANK_COLS.map((c) => (
-                <th key={c.k} className={'sortable' + (c.r ? ' r' : '')} onClick={() => setRsort((p) => ({ k: c.k, d: p.k === c.k && p.d === 'asc' ? 'desc' : 'asc' }))} data-testid={'sort-' + c.k}>
+                <th key={c.k} className={'sortable' + (c.r ? ' r' : '')} onClick={() => setRsort((p) => ({ k: c.k, d: p.k === c.k && p.d === 'asc' ? 'desc' : 'asc' }))} data-testid={'sort-' + c.k} title="클릭할 때마다 오름차순(▲) ↔ 내림차순(▼)으로 정렬합니다">
                   {c.label}
                   {rsort.k === c.k && <span className="sortarrow">{rsort.d === 'asc' ? '▲' : '▼'}</span>}
                 </th>))}</tr></thead>
@@ -374,10 +381,10 @@ export default function App() {
                   <tr key={r.box} className={!r.ok || r.out ? 'warn' : r.profit >= 0 ? 'good' : 'bad'}
                       onClick={() => { set({ cat: r.cat, box: r.box }); setTab('calc') }}>
                     <td>{i + 1}</td><td>{r.box}</td><td>{r.cat}</td><td>{r.route || '-'}</td>
-                    {TIERS.map((t) => <td key={t} className={'r' + (r.stk?.[t]?.short ? ' bad' : '') + (r.rt === t ? ' best' : '')}>{r.stk?.[t] == null ? '-' : r.stk[t].n == null ? '?' : fmt(r.stk[t].n)}</td>)}
+                    {TIERS.map((t) => <td key={t} className={'r' + (r.stk?.[t]?.short ? ' bad' : '') + (r.rt === t ? ' best' : '')} title={r.stk?.[t] == null ? NONE_TIP : r.stk[t].n == null ? UNK_TIP : `${t} 재고 ${fmt(r.stk[t].n)}개`}>{r.stk?.[t] == null ? '-' : r.stk[t].n == null ? '?' : kfmt(r.stk[t].n)}</td>)}
                     <td className="r">{fmt(r.cost)}</td>
                     <td className="r">{r.out && <span className="tag">재고 부족</span>}{!r.out && r.short?.length > 0 && <span className="tag" title={r.short.join(', ')}>⚠ 재고</span>}{r.ok ? fmt(r.profit) : '⚠️ ID/시세 필요'}</td>
-                    <td className="r">{r.rate != null ? `${r.rate}%` : '-'}</td>
+                    <td className="r">{r.rate != null ? pfmt(r.rate) : '-'}</td>
                   </tr>
                 ))}
               </tbody>

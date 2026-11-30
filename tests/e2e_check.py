@@ -60,7 +60,10 @@ with sync_playwright() as p:
     # --- 정렬(헤더 클릭 = 방향 전환, ▲▼ 직접 클릭)
     rows_ = lambda: pg.get_by_test_id("rank-table").locator("tbody tr")
     col = lambda n: pg.get_by_test_id("rank-table").locator(f"tbody tr td:nth-child({n})").all_inner_texts()
-    num = lambda t: float(t.replace(",", "").replace("%", "")) if t not in ("-", "?") else None
+    def num(t):
+        if t in ("-", "?"): return None
+        m = 1e8 if t.endswith("억") else 1e4 if t.endswith("만") else 1
+        return float(t.rstrip("억만").replace(",", "").replace("%", "")) * m
     pg.get_by_test_id("sort-box").click(); names = col(2); assert names == sorted(names), names[:5]; ok("정렬: 상자 가나다순")
     pg.get_by_test_id("sort-box").click(); names = col(2); assert names == sorted(names, reverse=True); ok("정렬: 상자 역순(헤더 재클릭)")
     pg.get_by_test_id("sort-cat").click(); cats = col(3); order = ["광석류", "목재류", "작물류", "버섯류"]
@@ -79,6 +82,13 @@ with sync_playwright() as p:
     ok("정렬: 재고·원가·순수익·수익률 숫자순(오름/내림), 값 없는 행은 아래")
     pg.get_by_test_id("sort-no").click(); pg.get_by_test_id("sort-no").click(); assert "▼" in pg.get_by_test_id("sort-no").inner_text(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums, reverse=True); ok("정렬: # 역순")
     pg.get_by_test_id("sort-no").click(); assert "▲" in pg.get_by_test_id("sort-no").inner_text(); nums = [int(x) for x in col(1)]; assert nums == sorted(nums); ok("정렬: # 순위순(기본)")
+    # --- 필요 상자 입력(비우고 다시 입력, 쉼표, 범위) / 수익률 쉼표 / 툴팁
+    c = pg.get_by_test_id("count"); c.fill(""); assert c.input_value() == ""; c.fill("25"); assert c.input_value() == "25"
+    c.fill("1234567"); assert c.input_value() == "9,999"; c.fill("0"); assert c.input_value() == "1"; c.fill("10"); c.blur(); ok("필요 상자: 비우고 재입력, 9,999 상한, 쉼표")
+    rates = pg.get_by_test_id("rank-table").locator("tbody tr td:nth-child(10)").all_inner_texts()
+    big = [r for r in rates if r.endswith("%") and float(r[:-1].replace(",", "")) >= 1000]
+    assert all("," in r for r in big), big[:3]; ok("수익률 천 단위 쉼표")
+    assert "정렬" in (pg.get_by_test_id("sort-cost").get_attribute("title") or ""); ok("정렬 툴팁")
     pg.screenshot(path="/tmp/shot_rank.png")
     pg.get_by_test_id("rank-table").locator("tbody tr").first.click()
     expect(pg.get_by_test_id("calc-panel")).to_be_visible(); ok("순위 행 클릭 → 계산 탭 이동")
