@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import { api, post, saveSel, IS_CLOUD } from './net.js'
 import { UpdateBar, InstallBtn } from './Extras.jsx'
@@ -89,6 +90,43 @@ function IconGrid({ items, value, onPick, cols = 5, testid }) {
   )
 }
 
+const TG_URL = 'https://t.me/lunarhaloLIB'
+// 문의 버튼 + 작은 플로팅 카드 (텔레그램). 데스크톱 앱은 기본 브라우저/텔레그램으로, 모바일은 텔레그램 앱(없으면 웹)으로 연결
+function ContactBtn({ web }) {
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const ref = useRef(null), cardRef = useRef(null)
+  const [pos, setPos] = useState({ top: 40, right: 12 })
+  const toggle = () => { const r = ref.current?.getBoundingClientRect(); if (r) setPos({ top: Math.round(r.bottom + 4), right: Math.max(8, Math.round(innerWidth - r.right)) }); setOpen((o) => !o) }
+  useEffect(() => {
+    if (!open) return
+    const off = (e) => { if (!ref.current?.contains(e.target) && !cardRef.current?.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', off); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', esc) }
+  }, [open])
+  const go = (e) => {
+    const api = window.pywebview?.api
+    if (SHELL && api?.open_url) { e.preventDefault(); api.open_url(TG_URL) }          // 앱 창 안에서 이동하지 않고 바깥(브라우저·텔레그램)으로
+    setOpen(false)
+  }
+  const copy = () => { navigator.clipboard?.writeText(TG_URL).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }).catch(() => {}) }
+  return (
+    <span className={'contact' + (web ? ' web' : '')} ref={ref}>
+      <button className="contact-btn" onClick={toggle} aria-expanded={open} data-testid="contact-btn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8l-3 2.5v-2.5H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" /></svg>문의
+      </button>
+      {open && createPortal(
+        <div className="contact-card" ref={cardRef} style={{ top: pos.top, right: pos.right }} role="dialog" aria-label="문의" data-testid="contact-card">
+          <b>문의 · 건의</b>
+          <p>사용 중 불편한 점이나 제안은 텔레그램으로 편하게 남겨 주세요.</p>
+          <a className="contact-go" href={TG_URL} target="_blank" rel="noopener noreferrer" onClick={go} data-testid="contact-go">텔레그램으로 문의하기 <span aria-hidden="true">↗</span></a>
+          <div className="contact-sub"><span>t.me/lunarhaloLIB</span><button onClick={copy}>{copied ? '복사됨' : '링크 복사'}</button></div>
+        </div>, document.body)}
+    </span>
+  )
+}
+
 export function TitleBar({ onLogo }) {
   const [max, setMax] = useState(false)
   const call = (m) => window.pywebview?.api?.[m]?.()
@@ -100,6 +138,7 @@ export function TitleBar({ onLogo }) {
     <div className="titlebar pywebview-drag-region" onDoubleClick={() => call('toggle_max')?.then?.(setMax)}>
       <img src="/icons/image_10.png" alt="" className="tb-icon" onClick={onLogo} />
       <span className="tb-title">검은사막 가공무역 수익 계산기</span>
+      <ContactBtn />
       <div className="wc">
         <button aria-label="최소화" onClick={() => call('minimize')}><svg viewBox="0 0 10 10"><path d="M1 5h8" /></svg></button>
         <button aria-label="최대화" onClick={() => call('toggle_max')?.then?.(setMax)}>
@@ -244,6 +283,7 @@ export default function App() {
     {SHELL && <TitleBar onLogo={logoClick} />}
     <div className={SHELL ? 'scroller scroll' : 'scroller'}>
     <div className="app">
+    {!SHELL && <ContactBtn web />}
       <UpdateBar busy={editing || unlocking} />
       <div className="layout">
       <aside className="side">

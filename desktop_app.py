@@ -57,6 +57,13 @@ class Api:
             self._on_close()                                   # 최대화 상태도 바로 저장
         return self._maximized
 
+    def open_url(self, url):
+        """문의 버튼: 허용된 텔레그램 주소만 기본 브라우저(→ 텔레그램 앱)로 연다. 앱 창 안에서는 이동하지 않는다."""
+        if url != "https://t.me/lunarhaloLIB":
+            return False
+        import webbrowser
+        return bool(webbrowser.open(url))
+
     def is_maximized(self):
         return self._maximized
 

@@ -120,7 +120,7 @@ footer i { font-style: normal; color: #6f6654; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
 /* ---- 카테고리별 TOP 10 카드 ---- */
-.top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 10px; }
+.top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); gap: 10px; }
 .top-card { background: var(--entry); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; }
 .top-card h3 { margin: 0 0 4px; color: var(--gold); font-size: 13px; letter-spacing: 0; }
 .top-card h3::before { background: var(--gold); }
@@ -164,7 +164,7 @@ footer i { font-style: normal; color: #6f6654; }
   .main section:first-child { margin-top: 0; }
   .panel { min-height: 320px; }
 }
-@media (min-width: 1500px) { .app { padding-left: 28px; padding-right: 28px; } .top-grid { grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); } }
+@media (min-width: 1500px) { .app { padding-left: 28px; padding-right: 28px; } .top-grid { grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); } }
 .cnt { width: 76px; }
 .chk { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); font-size: 12px; cursor: pointer; white-space: nowrap; }
 .chk input { min-height: 0; accent-color: var(--gold); }
@@ -267,3 +267,22 @@ th.sortable:hover { color: var(--fg); }
 }
 @media (max-width: 360px) { .rank-scroll table { font-size: 11px; } }
 @media (max-width: 380px) { .rank-scroll th:first-child, .rank-scroll td:first-child { display: none; } }
+
+/* ---- 문의 버튼 + 플로팅 카드 (앱 색상 그대로, 튀지 않게) ---- */
+.contact { position: relative; display: inline-flex; align-items: center; height: 100%; margin-right: 6px; }
+.contact-btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: var(--mute); font-size: 12px; cursor: pointer; transition: background .12s, color .12s; }
+.contact-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+.contact-btn:hover, .contact-btn[aria-expanded="true"] { background: rgba(255,255,255,.08); color: var(--fg); }
+.contact-card { position: fixed; z-index: 200; width: 248px; padding: 12px 14px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,.45); text-align: left; animation: fade .14s ease; }
+.contact-card b { display: block; font-size: 13px; color: var(--fg); }
+.contact-card p { margin: 6px 0 10px; font-size: 12px; line-height: 1.55; color: var(--mute); }
+.contact-go { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 8px; background: var(--surface2); color: var(--gold); font-size: 12.5px; text-decoration: none; transition: background .12s; }
+.contact-go:hover { background: var(--btn-on); }
+.contact-sub { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--mute); }
+.contact-sub button { background: none; border: 0; padding: 2px 4px; color: var(--mute); font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; min-height: 0; }
+.contact-sub button:hover { color: var(--fg); }
+.titlebar .contact { margin-right: 4px; }
+.app { position: relative; }
+.contact.web { position: absolute; top: 8px; right: 14px; z-index: 40; height: auto; margin: 0; }
+.contact.web .contact-btn { height: 28px; background: var(--surface); border: 1px solid var(--line); }
+@media (max-width: 640px) { .contact.web { top: 8px; right: 10px; } .contact-card { width: min(248px, calc(100vw - 20px)); } }
