@@ -286,3 +286,12 @@ th.sortable:hover { color: var(--fg); }
 .contact.web { position: absolute; top: 8px; right: 14px; z-index: 40; height: auto; margin: 0; }
 .contact.web .contact-btn { height: 28px; background: var(--surface); border: 1px solid var(--line); }
 @media (max-width: 640px) { .contact.web { top: 8px; right: 10px; } .contact-card { width: min(248px, calc(100vw - 20px)); } }
+/* 폰: 순번·이름·순수익을 윗줄에, 재고는 둘째 줄, 부족 안내는 셋째 줄 (순수익이 안내문과 겹치던 문제 수정) */
+@media (max-width: 520px) {
+  .toprow { grid-template-columns: 22px minmax(0, 1fr) auto; row-gap: 4px; align-items: start; }
+  .toprow .no { grid-row: 1; grid-column: 1; padding-top: 2px; }
+  .toprow .nm { grid-row: 1; grid-column: 2; }
+  .toprow .pf { grid-row: 1; grid-column: 3; min-width: 0; padding-top: 2px; white-space: nowrap; }
+  .toprow .stk3 { grid-row: 2; grid-column: 2 / 4; }
+  .toprow .warnrow { grid-row: 3; grid-column: 2 / 4; }
+}
