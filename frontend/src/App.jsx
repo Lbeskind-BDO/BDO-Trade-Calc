@@ -437,7 +437,7 @@ export default function App() {
 
       {tab === 'rank' && (
         <div className="panel" data-testid="rank-panel">
-          <p className="hint">선택한 출발/도착 마을·레벨 기준, 모든 카테고리 상자의 최적 경로 순수익 순위 · 재고 = 등급별 거래소 재고 개수(병목 재료 기준, 빨강 = 부족) (행 클릭 = 해당 상자 계산)</p>
+          <p className="hint">선택한 출발/도착 마을·레벨 기준, 모든 카테고리 상자의 최적 경로 순수익 순위 · 재고 = 등급별 거래소 재고 개수(병목 재료 기준, 빨강 = 부족){sel.skipShort ? ' · 재고가 부족한 상자는 목록에서 제외' : ''} (행 클릭 = 해당 상자 계산)</p>
           <div className="scroll rank-scroll">
             <table data-testid="rank-table">
               <thead><tr>{(phone ? PHONE_COLS.map((k) => RANK_COLS.find((c) => c.k === k)) : RANK_COLS).map((c) => (
@@ -446,7 +446,7 @@ export default function App() {
                   {rsort.k === c.k && <span className="sortarrow">{rsort.d === 'asc' ? '▲' : '▼'}</span>}
                 </th>))}</tr></thead>
               <tbody>
-                {sortRank(rank || [], rsort).map(({ r, i }) => (
+                {sortRank((rank || []).filter((r) => !(sel.skipShort && r.out)), rsort).map(({ r, i }) => (
                   <tr key={r.box} className={!r.ok || r.out ? 'warn' : r.profit >= 0 ? 'good' : 'bad'}
                       onClick={() => { set({ cat: r.cat, box: r.box }); setTab('calc') }}>
                     {(phone ? PHONE_COLS : RANK_COLS.map((c) => c.k)).map((k) => rankCell(k, r, i, phone))}
