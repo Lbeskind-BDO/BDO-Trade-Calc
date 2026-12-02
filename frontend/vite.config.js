@@ -14,7 +14,7 @@ const pwa = (cloud) => ({
     `    <link rel="manifest" href="/pwa/manifest.webmanifest" crossorigin="use-credentials" />
     <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
     <meta name="theme-color" content="#1e1c1a" />
-    <meta name="robots" content="noindex,nofollow" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
   </head>`)),
 })

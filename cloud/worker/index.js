@@ -21,7 +21,7 @@ const rand = (n = 16) => b64(crypto.getRandomValues(new Uint8Array(n)))
 const cookies = (req) => Object.fromEntries((req.headers.get('Cookie') || '').split(/;\s*/).filter(Boolean).map((c) => { const i = c.indexOf('='); return [c.slice(0, i), c.slice(i + 1)] }))
 
 const SEC = {
-  'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noai, noimageai', 'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY', 'Cache-Control': 'private, no-store',
   'Strict-Transport-Security': 'max-age=31536000', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin',
@@ -280,10 +280,18 @@ async function deviceApi(req, env, p) {
   return json({ error: 'not found' }, 404)
 }
 
+// AI·크롤러 차단: robots.txt 로 전체 거부 + 알려진 AI/스크래퍼 User-Agent 는 403 (초대 링크·API 포함 모든 경로)
+const BOT_UA = /GPTBot|ChatGPT|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Claude-User|PerplexityBot|Perplexity-User|CCBot|Google-Extended|GoogleOther|Bytespider|Amazonbot|Applebot-Extended|FacebookBot|meta-externalagent|cohere-ai|Diffbot|ImagesiftBot|Omgili|YouBot|DuckAssistBot|MistralAI|Timpibot|Scrapy|python-requests|aiohttp|httpx|curl\/|wget|Go-http-client|node-fetch|axios|HeadlessChrome|PhantomJS|Selenium|Playwright|Puppeteer|bot\b|crawler|spider|scraper/i
+const ROBOTS = 'User-agent: *\nDisallow: /\n'
 export default {
   async fetch(req, env) {
     const url = new URL(req.url)
     const p = url.pathname
+    if (p === '/robots.txt') return new Response(ROBOTS, { headers: { 'Content-Type': 'text/plain; charset=utf-8', ...SEC } })
+    const ua = req.headers.get('User-Agent') || ''
+    if (!ua || BOT_UA.test(ua)) {
+      if (!(p.startsWith('/api/owner/') && ownerHeaderOk(req, env))) return json({ error: 'forbidden' }, 403)   // PC 앱 동기화(관리 키 보유)만 예외
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') {                 // CSRF 방어: 다른 사이트에서 온 변경 요청 거부 (Origin 없는 PC 앱/CLI 요청은 통과)
       const o = req.headers.get('Origin')
       if (o && req.headers.get('Sec-Fetch-Site') !== 'same-origin') { let oh = ''; try { oh = new URL(o).host } catch {} ; if (oh !== (req.headers.get('Host') || url.host)) return json({ error: 'forbidden' }, 403) }   // no-referrer 정책이면 같은 사이트 폼도 Origin:null 이므로 브라우저가 붙이는 Sec-Fetch-Site 로 구분
