@@ -227,6 +227,8 @@ def main():
     def on_start():
         restore_pos()
         window.show()
+        time.sleep(0.4)
+        restore_pos()                      # 모니터 DPI 가 다르면 첫 이동 때 크기가 재조정되므로 한 번 더 적용
         if prefs.get("maximized"):
             api._maximized = True
             window.maximize()
