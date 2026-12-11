@@ -155,10 +155,10 @@ def main():
     if x is None or y is None or not on_screen(int(x), int(y), w, h):
         x = y = None                       # 모니터가 바뀌었으면 기본 위치(가운데)
     api = Api()
-    api._geo = {"w": w, "h": h, "x": x, "y": y}
+    api._geo = {"w": w, "h": h, "x": x, "y": y, **{k: prefs[k] for k in ("px", "py", "pw", "ph") if k in prefs}}
     window = webview.create_window(TITLE, f"http://127.0.0.1:{port}/?shell=1&t={token}", width=w, height=h, x=x, y=y,
                                    min_size=MIN_SIZE, background_color="#1e1c1a", frameless=True, easy_drag=False,
-                                   js_api=api)
+                                   js_api=api, hidden=True)
     api._window = window
 
     _timer = [None]
@@ -174,7 +174,7 @@ def main():
         if not api._maximized:
             try:
                 sc = dpi_scale()
-                api._geo = {"w": round(window.width / sc), "h": round(window.height / sc), "x": window.x, "y": window.y}
+                api._geo = {**api._geo, "w": round(window.width / sc), "h": round(window.height / sc), "x": window.x, "y": window.y}
             except Exception:
                 pass
             schedule_save()
@@ -185,10 +185,52 @@ def main():
         except Exception:
             pass
 
+    def win_rect():                        # 실제 창의 화면 좌표(물리 픽셀). 이벤트에 의존하지 않고 Win32 로 직접 읽는다
+        import ctypes
+        from ctypes import wintypes
+        u = ctypes.windll.user32
+        hwnd = u.FindWindowW(None, TITLE)
+        if not hwnd or u.IsIconic(hwnd) or u.IsZoomed(hwnd):
+            return None
+        rc = wintypes.RECT()
+        u.GetWindowRect(hwnd, ctypes.byref(rc))
+        return hwnd, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top
+
+    def restore_pos():                     # 저장된 위치가 지금 연결된 모니터 안일 때만 복원 (모니터 구성이 바뀌면 기본 위치)
+        import ctypes
+        from ctypes import wintypes
+        try:
+            px, py, pw, ph = (int(prefs[k]) for k in ("px", "py", "pw", "ph"))
+            u = ctypes.windll.user32
+            hwnd = u.FindWindowW(None, TITLE)
+            pt = wintypes.POINT(px + pw // 2, py + 20)
+            if hwnd and u.MonitorFromPoint(pt, 0):          # 0 = 어느 모니터에도 없으면 NULL
+                u.SetWindowPos(hwnd, 0, px, py, pw, ph, 0x0014)   # NOZORDER | NOACTIVATE
+        except Exception:
+            pass
+
+    def poll_save():                       # 0.5초마다 창 위치/크기를 읽어 바뀌었으면 즉시 저장
+        last = None
+        while True:
+            time.sleep(0.5)
+            try:
+                r = win_rect()
+                if r and not api._maximized and r[1:] != last:
+                    last = r[1:]
+                    sc = dpi_scale()
+                    api._geo = {"w": round(r[3] / sc), "h": round(r[4] / sc), "x": api._geo.get("x"), "y": api._geo.get("y"),
+                                "px": r[1], "py": r[2], "pw": r[3], "ph": r[4]}
+                    save_prefs()
+            except Exception:
+                pass
+
     def on_start():
+        restore_pos()
+        window.show()
         if prefs.get("maximized"):
             api._maximized = True
             window.maximize()
+        threading.Thread(target=poll_save, daemon=True).start()
 
     api._on_close = save_prefs
     window.events.resized += remember
