@@ -319,7 +319,7 @@ def apply_stock(routes, stocks, count=1):
         for row in r["rows"]:
             st = (stocks or {}).get(row["id"])
             row["stock"], row["need"] = st, row["qty"] * count
-            row["short"] = bool(st is not None and row["id"] > 0 and st < row["need"])
+            row["short"] = bool(st is not None and row["id"] > 0 and row["id"] != BSP_ID and st < row["need"])   # 블랙스톤 가루는 거래소 재고가 0 으로 내려와도(직접 만들 수 있는 재료) 부족 판정에서 제외
             if row["short"]:
                 short.append(row["name"])
         r["short"] = short

@@ -118,14 +118,13 @@ def make_client(tmp_path, monkeypatch, stock):
     return TestClient(create_app(data_dir=tmp_path, provider=prov, frontend_dist=tmp_path / "none"))
 
 
-def test_top_skips_boxes_without_stock_and_can_show_them(tmp_path, monkeypatch):
-    c = make_client(tmp_path, monkeypatch, {4901: 0})                      # 블랙스톤 가루 재고 0 → 모든 경로 부족
+def test_top_ignores_zero_stock_of_black_stone_powder(tmp_path, monkeypatch):
+    c = make_client(tmp_path, monkeypatch, {4901: 0})                      # 블랙스톤 가루 재고 0 이어도 모든 상자가 '재고 부족'으로 빠지면 안 된다
     body = {**SEL, "count": 5}
-    skip = c.post("/api/top", json={**body, "skip_short": True}).json()["cats"]
-    assert all(v["rows"] == [] and v["out"] > 0 for v in skip.values())
-    show = c.post("/api/top", json={**body, "skip_short": False}).json()["cats"]
-    rows = show["광석류"]["rows"]
-    assert rows and all("블랙스톤 가루" in r["short"] for r in rows) and show["광석류"]["out"] == 0
+    for skip in (True, False):
+        cats = c.post("/api/top", json={**body, "skip_short": skip}).json()["cats"]
+        assert all(v["rows"] and v["out"] == 0 for v in cats.values())
+        assert all(not r["short"] for v in cats.values() for r in v["rows"])
 
 
 def test_calc_marks_short_materials_by_needed_count(tmp_path, monkeypatch):

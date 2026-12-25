@@ -108,7 +108,7 @@ export function applyStock(routes, stocks, count = 1) {
       const st = stocks?.[row.id]
       row.stock = st ?? null
       row.need = row.qty * count
-      row.short = st != null && row.id > 0 && st < row.need
+      row.short = st != null && row.id > 0 && row.id !== BSP_ID && st < row.need   // 블랙스톤 가루는 거래소 재고가 0 으로 내려와도 부족 판정에서 제외
       if (row.short) r.short.push(row.name)
     }
     // 이 경로의 병목 재료(재고÷필요수량 최소)의 거래소 재고 개수 — 일반/고급/최상급별 표시용
